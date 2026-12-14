@@ -186,6 +186,39 @@ export function GitHubIcon(props: IconProps) {
   );
 }
 
+export function ChevronLeftIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M15 6l-6 6 6 6" />
+    </BaseIcon>
+  );
+}
+
+export function ChevronRightIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M9 6l6 6-6 6" />
+    </BaseIcon>
+  );
+}
+
+export function CarouselIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <rect x="6" y="4" width="12" height="16" />
+      <path d="M2 7v10M22 7v10" />
+    </BaseIcon>
+  );
+}
+
+export function ListIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1" />
+    </BaseIcon>
+  );
+}
+
 export function ToolIcon({ name, size = 18 }: { name: 'qr' | 'image' | 'link' | 'json' | 'hash'; size?: number }) {
   switch (name) {
     case 'qr':

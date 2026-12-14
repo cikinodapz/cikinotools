@@ -313,30 +313,114 @@ export function AppShell({
       </main>
 
       <footer
-        className="border-t px-4 py-7 text-xs sm:px-6 lg:px-8"
+        className="mt-4 border-t px-4 py-8 text-sm sm:px-6 lg:px-8"
         style={{
           borderColor: 'var(--border-subtle)',
+          backgroundColor: 'var(--glass-inset)',
           color: 'var(--text-secondary)',
         }}
       >
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            <strong className="font-display font-semibold" style={{ color: 'var(--text-primary)' }}>
-              CikinoTools
-            </strong>{' '}
-            · Open-source local-first utility workbench
-          </p>
-          <div className="flex flex-wrap items-center gap-4">
+        <div className="mx-auto w-full max-w-6xl space-y-6">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+            <div className="max-w-md space-y-2.5">
+              <div className="flex items-center gap-2.5">
+                <span
+                  className="flex h-8 w-8 items-center justify-center rounded-[8px] border"
+                  style={{
+                    borderColor: 'var(--glass-border)',
+                    backgroundColor: 'var(--glass-pill)',
+                    color: 'var(--text-primary)',
+                  }}
+                >
+                  <BrandMarkIcon size={16} />
+                </span>
+                <span className="font-display text-base font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>
+                  CikinoTools
+                </span>
+              </div>
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                Browser-native utilities built with Rust WebAssembly and TypeScript.{' '}
+                <em className="font-serif-accent text-base" style={{ color: 'var(--accent)' }}>
+                  Everything runs locally on your device.
+                </em>
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-12">
+              <nav aria-label="Footer tools" className="space-y-2">
+                <h2 className="font-mono text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--text-primary)' }}>
+                  Tools
+                </h2>
+                <ul className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+                  {TOOLS.map((tool) => {
+                    const active = activeToolId === tool.id;
+                    return (
+                      <li key={tool.id}>
+                        <button
+                          type="button"
+                          onClick={() => navigateTool(tool.id)}
+                          className="inline-flex min-h-[44px] items-center gap-2 text-left text-sm underline-offset-4 hover:underline"
+                          style={{ color: active ? 'var(--accent)' : 'var(--text-secondary)' }}
+                        >
+                          <ToolIcon name={tool.iconName} size={14} />
+                          <span>{tool.shortName}</span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+
+              <nav aria-label="Footer source links" className="space-y-2">
+                <h2 className="font-mono text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--text-primary)' }}>
+                  Source
+                </h2>
+                <ul className="flex flex-col">
+                  <li>
+                    <a
+                      href="https://github.com/cikinodapz/cikinotools"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-2 text-sm underline-offset-4 hover:underline"
+                      style={{ color: 'var(--text-secondary)' }}
+                    >
+                      <GitHubIcon size={14} />
+                      <span>GitHub</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://github.com/cikinodapz/cikinotools/issues"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-[44px] items-center text-sm underline-offset-4 hover:underline"
+                      style={{ color: 'var(--text-secondary)' }}
+                    >
+                      Report an issue
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://github.com/cikinodapz/cikinotools/blob/main/LICENSE"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-[44px] items-center text-sm underline-offset-4 hover:underline"
+                      style={{ color: 'var(--text-secondary)' }}
+                    >
+                      MIT License
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+
+          <div
+            className="flex flex-col gap-2 border-t pt-5 text-xs sm:flex-row sm:items-center sm:justify-between"
+            style={{ borderColor: 'var(--border-subtle)' }}
+          >
+            <span className="font-mono">CikinoTools v0.1.0 · MIT License</span>
             <span>Zero servers, zero uploads, offline PWA.</span>
-            <a
-              href="https://github.com/cikinodapz/cikinotools"
-              target="_blank"
-              rel="noreferrer"
-              className="underline hover:opacity-80"
-              style={{ color: 'var(--text-primary)' }}
-            >
-              GitHub Repository
-            </a>
           </div>
         </div>
       </footer>

@@ -168,7 +168,6 @@ export function App() {
         {route.kind === 'tools' ? (
           <ToolsPage
             favorites={favorites}
-            recent={recent}
             onSelectTool={(id) => selectTool(id)}
             onToggleFavorite={toggleFavorite}
           />

@@ -18,7 +18,8 @@
   --text-primary: #F1F5F9;
   --text-secondary: #94A3B8;
   --border-subtle: rgba(255, 255, 255, 0.07);
-  --border-control: #74859B;
+  --border-control: rgba(148, 163, 184, 0.24);
+  --border-control-hover: rgba(148, 163, 184, 0.42);
   --accent: #60A5FA;
   --accent-hover: #93C5FD;
   --accent-fg: #090D14;
@@ -56,7 +57,8 @@
   --text-primary: #0F1A26;
   --text-secondary: #435366;
   --border-subtle: rgba(15, 35, 58, 0.11);
-  --border-control: #5B6E82;
+  --border-control: rgba(15, 35, 58, 0.21);
+  --border-control-hover: rgba(15, 35, 58, 0.36);
   --accent: #0F5C99;
   --accent-hover: #0B497A;
   --accent-fg: #FFFFFF;
@@ -295,6 +297,20 @@
     transform: translateY(-2px);
   }
 
+  .carousel-track {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carousel-card-active {
+    border-color: var(--accent-border);
+  }
+
   .glass-inset-box {
     background-color: var(--glass-inset);
     border: 1px solid var(--border-subtle);
@@ -313,6 +329,15 @@
     color: var(--text-primary);
     font-size: 0.9375rem;
     line-height: 1.4;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .field-input:hover:not(:disabled) {
+    border-color: var(--border-control-hover);
+  }
+
+  .field-input:focus:not(:disabled) {
+    border-color: var(--accent);
   }
 
   .field-input::placeholder {
