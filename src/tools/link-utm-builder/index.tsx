@@ -54,7 +54,7 @@ export default function LinkUtmBuilderTool({ onSendToTool }: ToolComponentProps)
     <div className="space-y-6">
       <div className="border-b pb-5" style={{ borderColor: 'var(--border-subtle)' }}>
         <p className="font-mono text-xs" style={{ color: 'var(--text-secondary)' }}>
-          03 · Share & Links · TypeScript
+          03 · Share &amp; Links
         </p>
         <h1 className="heading-fluid mt-1.5 font-bold" style={{ color: 'var(--text-primary)' }}>
           Link, WA & UTM Builder

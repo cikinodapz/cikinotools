@@ -7,9 +7,10 @@ interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
   onSelectTool: (toolId: string | null) => void;
+  onOpenTools: () => void;
 }
 
-export function CommandPalette({ open, onClose, onSelectTool }: CommandPaletteProps) {
+export function CommandPalette({ open, onClose, onSelectTool, onOpenTools }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -121,29 +122,54 @@ export function CommandPalette({ open, onClose, onSelectTool }: CommandPalettePr
 
         <div className="max-h-[min(65dvh,420px)] overflow-y-auto p-2">
           {!query.trim() && (
-            <button
-              type="button"
-              onClick={() => {
-                onSelectTool(null);
-                onClose();
-              }}
-              className="mb-1 flex min-h-[44px] w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2 text-left text-sm nav-item-transition"
-              style={{ color: 'var(--text-primary)' }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = 'var(--glass-pill)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'transparent';
-              }}
-            >
-              <span className="flex items-center gap-3 font-medium">
-                <HomeGridIcon size={16} />
-                Landing & Live Workbench
-              </span>
-              <span className="font-mono text-xs" style={{ color: 'var(--text-secondary)' }}>
-                Home
-              </span>
-            </button>
+            <div className="mb-1 space-y-1">
+              <button
+                type="button"
+                onClick={() => {
+                  onSelectTool(null);
+                  onClose();
+                }}
+                className="flex min-h-[44px] w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2 text-left text-sm nav-item-transition"
+                style={{ color: 'var(--text-primary)' }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = 'var(--glass-pill)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = 'transparent';
+                }}
+              >
+                <span className="flex items-center gap-3 font-medium">
+                  <HomeGridIcon size={16} />
+                  Landing & Live Workbench
+                </span>
+                <span className="font-mono text-xs" style={{ color: 'var(--text-secondary)' }}>
+                  Home
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onOpenTools();
+                  onClose();
+                }}
+                className="flex min-h-[44px] w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2 text-left text-sm nav-item-transition"
+                style={{ color: 'var(--text-primary)' }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = 'var(--glass-pill)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = 'transparent';
+                }}
+              >
+                <span className="flex items-center gap-3 font-medium">
+                  <ToolIcon name="qr" size={16} />
+                  Tools Directory (All {TOOLS.length} utilities)
+                </span>
+                <span className="font-mono text-xs" style={{ color: 'var(--text-secondary)' }}>
+                  Tools
+                </span>
+              </button>
+            </div>
           )}
 
           {items.length === 0 ? (
@@ -199,7 +225,7 @@ export function CommandPalette({ open, onClose, onSelectTool }: CommandPalettePr
                             className="block truncate text-xs"
                             style={{ color: 'var(--text-secondary)' }}
                           >
-                            {tool.category} · {tool.engine}
+                            {tool.category}
                           </span>
                         </span>
                       </span>

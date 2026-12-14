@@ -69,7 +69,7 @@ export default function JsonFormatterTool() {
     <div className="space-y-6">
       <div className="border-b pb-5" style={{ borderColor: 'var(--border-subtle)' }}>
         <p className="font-mono text-xs" style={{ color: 'var(--text-secondary)' }}>
-          04 · Data & Text · TypeScript
+          04 · Data &amp; Text
         </p>
         <h1 className="heading-fluid mt-1.5 font-bold" style={{ color: 'var(--text-primary)' }}>
           JSON & CSV Formatter

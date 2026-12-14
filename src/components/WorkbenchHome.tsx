@@ -1,17 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
-import { TOOL_CATEGORIES, TOOLS } from '@/core/registry';
-import type { ToolCategory, ToolTransferPayload } from '@/core/types';
+import { TOOLS } from '@/core/registry';
+import type { ToolTransferPayload } from '@/core/types';
 import { useClipboard } from '@/hooks/useClipboard';
 import { parseAndFormatJson } from '@/tools/json-formatter/logic';
 import { buildWhatsAppLink } from '@/tools/link-utm-builder/logic';
 import { loadWasm, type HashDigestResult } from '@/wasm/loader';
-import { CopyIcon, DownloadIcon, GitHubIcon, PinIcon, SearchIcon, ToolIcon } from './ui/Icons';
+import { CopyIcon, ToolIcon } from './ui/Icons';
 
 interface WorkbenchHomeProps {
-  favorites: string[];
   recent: string[];
   onSelectTool: (toolId: string) => void;
-  onToggleFavorite: (toolId: string) => void;
+  onOpenTools: () => void;
   onSendToTool: (payload: ToolTransferPayload) => void;
 }
 
@@ -24,10 +23,9 @@ const DOT_COLORS: Record<string, string> = {
 };
 
 export function WorkbenchHome({
-  favorites,
   recent,
   onSelectTool,
-  onToggleFavorite,
+  onOpenTools,
   onSendToTool,
 }: WorkbenchHomeProps) {
   const [featuredId, setFeaturedId] = useState<string>('qr-studio');
@@ -38,8 +36,6 @@ export function WorkbenchHome({
   const [specimenHashText, setSpecimenHashText] = useState('cikinotools-local-first');
   const [specimenHash, setSpecimenHash] = useState<HashDigestResult | null>(null);
 
-  const [filterQuery, setFilterQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<ToolCategory | 'All'>('All');
   const { copiedKey, copy } = useClipboard();
 
   const featuredTool = TOOLS.find((t) => t.id === featuredId) ?? TOOLS[0];
@@ -91,21 +87,6 @@ export function WorkbenchHome({
   );
   const specimenJsonRes = useMemo(() => parseAndFormatJson(specimenJson, 2), [specimenJson]);
 
-  const filteredTools = useMemo(() => {
-    const q = filterQuery.trim().toLowerCase();
-    return TOOLS.filter((tool) => {
-      if (selectedCategory !== 'All' && tool.category !== selectedCategory) {
-        return false;
-      }
-      if (!q) return true;
-      return (
-        tool.name.toLowerCase().includes(q) ||
-        tool.summary.toLowerCase().includes(q) ||
-        tool.keywords.some((kw) => kw.includes(q))
-      );
-    });
-  }, [filterQuery, selectedCategory]);
-
   const recentTools = useMemo(
     () =>
       recent
@@ -113,10 +94,6 @@ export function WorkbenchHome({
         .filter((t): t is NonNullable<typeof t> => Boolean(t)),
     [recent],
   );
-
-  const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-  };
 
   return (
     <div className="space-y-12 pb-8 sm:space-y-16 lg:space-y-20">
@@ -132,8 +109,8 @@ export function WorkbenchHome({
           className="mx-auto mt-5 max-w-2xl text-base leading-relaxed sm:text-lg"
           style={{ color: 'var(--text-secondary)' }}
         >
-          An open-source productivity workbench powered by Rust WebAssembly and TypeScript.
-          Generate QR codes, compress images, clean links, and verify checksums with zero login.
+          Generate QR codes, compress images, clean links, format JSON/CSV, and verify checksums
+          directly in your browser with zero uploads and zero login.
         </p>
 
         <div className="mt-7 flex flex-col items-stretch justify-center gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
@@ -146,20 +123,11 @@ export function WorkbenchHome({
           </button>
           <button
             type="button"
-            onClick={() => scrollToSection('tools-directory')}
+            onClick={onOpenTools}
             className="btn-secondary w-full sm:w-auto"
           >
             Browse All Tools
           </button>
-          <a
-            href="https://github.com/cikinodapz/cikinotools"
-            target="_blank"
-            rel="noreferrer"
-            className="btn-secondary w-full sm:w-auto"
-          >
-            <GitHubIcon size={16} />
-            <span>GitHub Repo</span>
-          </a>
         </div>
 
         <div className="mt-10 space-y-3">
@@ -238,7 +206,7 @@ export function WorkbenchHome({
                       color: 'var(--text-secondary)',
                     }}
                   >
-                    {featuredTool.engine.toUpperCase()}
+                    {featuredTool.category}
                   </span>
                 </div>
                 <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
@@ -349,8 +317,8 @@ export function WorkbenchHome({
               {featuredId === 'image-optimizer' && (
                 <div className="space-y-3">
                   <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                    Uses a dedicated Web Worker + Rust Wasm encoder (`image` crate) to resize,
-                    strip EXIF metadata, and output JPEG, PNG, or lossless WebP without uploading.
+                    Resize dimensions, remove EXIF camera metadata, and export JPEG, PNG, or
+                    lossless WebP directly on your device without uploading files.
                   </p>
                   <button
                     type="button"
@@ -375,7 +343,7 @@ export function WorkbenchHome({
                     color: 'var(--text-secondary)',
                   }}
                 >
-                  ZERO UPLOAD · {featuredTool.engine.toUpperCase()}
+                  ZERO UPLOAD · LOCAL
                 </span>
               </div>
 
@@ -446,13 +414,11 @@ export function WorkbenchHome({
               )}
 
               {featuredId === 'image-optimizer' && (
-                <pre className="flex-1 overflow-auto font-mono text-xs leading-relaxed">
-{`// crates/cikinotools-core/src/image_ops.rs
-format:  "jpeg" | "png" | "webp"
-worker:  "src/workers/image.worker.ts"
-privacy: "EXIF + GPS stripped on re-encode"
-network: "0 bytes uploaded"`}
-                </pre>
+                <div className="flex flex-1 flex-col justify-center space-y-2 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                  <p>Output formats: JPEG (adjustable quality), PNG, lossless WebP</p>
+                  <p>Privacy: EXIF camera &amp; GPS metadata stripped on re-encode</p>
+                  <p>Network: 0 bytes uploaded to any server</p>
+                </div>
               )}
             </div>
           </div>
@@ -483,238 +449,6 @@ network: "0 bytes uploaded"`}
           </div>
         </section>
       )}
-
-      <section id="tools-directory" aria-labelledby="directory-heading" className="mx-auto max-w-5xl space-y-6 scroll-mt-24">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h2
-              id="directory-heading"
-              className="heading-fluid font-bold"
-              style={{ color: 'var(--text-primary)' }}
-            >
-              All tools on the workbench
-            </h2>
-            <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
-              {TOOLS.length} tools cached offline. Press Ctrl+K anytime to jump directly to any tool.
-            </p>
-          </div>
-
-          <div className="w-full md:w-72">
-            <label htmlFor="directory-filter" className="sr-only">
-              Filter tools
-            </label>
-            <div className="relative flex items-center">
-              <SearchIcon
-                size={16}
-                className="pointer-events-none absolute left-3.5"
-                style={{ color: 'var(--text-secondary)' }}
-              />
-              <input
-                id="directory-filter"
-                type="search"
-                value={filterQuery}
-                onChange={(e) => setFilterQuery(e.target.value)}
-                placeholder="Filter tools..."
-                className="field-input"
-                style={{ paddingLeft: '2.5rem', borderRadius: '9999px' }}
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
-          {(['All', ...TOOL_CATEGORIES] as const).map((cat) => {
-            const active = selectedCategory === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                aria-pressed={active}
-                className="tab-pill nav-item-transition"
-              >
-                {cat}
-              </button>
-            );
-          })}
-        </div>
-
-        {filteredTools.length === 0 ? (
-          <div className="workbench-panel p-8 text-center">
-            <p className="text-base font-semibold" style={{ color: 'var(--text-primary)' }}>
-              No tools match your current filter.
-            </p>
-            <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
-              Clear the search query or switch back to All categories to view all 5 tools.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setFilterQuery('');
-                setSelectedCategory('All');
-              }}
-              className="btn-secondary mt-4"
-            >
-              Reset filters
-            </button>
-          </div>
-        ) : (
-          <div className="grid gap-4 md:grid-cols-2">
-            {filteredTools.map((tool) => {
-              const pinned = favorites.includes(tool.id);
-              const isFlagship = tool.id === 'qr-studio';
-              return (
-                <div
-                  key={tool.id}
-                  className={`workbench-panel flex flex-col justify-between gap-5 p-5 sm:p-6 ${
-                    isFlagship ? 'md:col-span-2' : ''
-                  }`}
-                >
-                  <div className="space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex min-w-0 items-center gap-3">
-                        <span
-                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border"
-                          style={{
-                            borderColor: 'var(--glass-border)',
-                            backgroundColor: 'var(--glass-pill)',
-                            color: 'var(--text-primary)',
-                          }}
-                        >
-                          <ToolIcon name={tool.iconName} size={18} />
-                        </span>
-                        <div className="min-w-0">
-                          <h3
-                            className="font-display text-lg font-bold"
-                            style={{ color: 'var(--text-primary)' }}
-                          >
-                            {tool.name}
-                          </h3>
-                          <p className="font-mono text-xs" style={{ color: 'var(--text-secondary)' }}>
-                            {tool.category} · {tool.engine}
-                          </p>
-                        </div>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => onToggleFavorite(tool.id)}
-                        aria-label={pinned ? `Unpin ${tool.name}` : `Pin ${tool.name}`}
-                        aria-pressed={pinned}
-                        className="btn-secondary text-xs"
-                        style={{
-                          minHeight: '44px',
-                          padding: '0 0.9rem',
-                          color: pinned ? 'var(--accent)' : 'var(--text-primary)',
-                        }}
-                      >
-                        <PinIcon size={15} filled={pinned} />
-                        <span>{pinned ? 'Pinned' : 'Pin'}</span>
-                      </button>
-                    </div>
-
-                    <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                      {tool.summary}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                    <div className="flex flex-wrap gap-1.5">
-                      {tool.keywords.slice(0, 4).map((kw) => (
-                        <span
-                          key={kw}
-                          className="rounded-md border px-2 py-0.5 font-mono text-xs"
-                          style={{
-                            borderColor: 'var(--border-subtle)',
-                            color: 'var(--text-secondary)',
-                          }}
-                        >
-                          {kw}
-                        </span>
-                      ))}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => onSelectTool(tool.id)}
-                      className="btn-primary w-full text-sm sm:w-auto"
-                    >
-                      Open tool
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </section>
-
-      <section id="architecture" aria-labelledby="arch-heading" className="mx-auto max-w-5xl scroll-mt-24">
-        <div className="workbench-panel grid gap-6 p-5 sm:p-7 lg:grid-cols-[1.1fr_0.9fr] lg:p-8">
-          <div className="min-w-0 space-y-4">
-            <h2
-              id="arch-heading"
-              className="heading-fluid font-bold"
-              style={{ color: 'var(--text-primary)' }}
-            >
-              Hybrid{' '}
-              <em className="font-serif-accent" style={{ color: 'var(--accent)' }}>
-                Rust + TypeScript
-              </em>{' '}
-              architecture
-            </h2>
-            <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              The React interface loads immediately without blocking on WebAssembly. When you open
-              QR Code Studio, Image Optimizer, or Hash & Password, CikinoTools lazily initializes
-              the compiled Rust `.wasm` engine and offloads image re-encoding to a background Web
-              Worker.
-            </p>
-            <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap">
-              <a
-                href="https://github.com/cikinodapz/cikinotools"
-                target="_blank"
-                rel="noreferrer"
-                className="btn-primary w-full text-sm sm:w-auto"
-              >
-                <GitHubIcon size={16} />
-                <span>Explore Source on GitHub</span>
-              </a>
-              <button
-                type="button"
-                onClick={() => onSelectTool('image-optimizer')}
-                className="btn-secondary w-full text-sm sm:w-auto"
-              >
-                <DownloadIcon size={16} />
-                <span>Try Offline PWA Tools</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="glass-inset-box flex min-w-0 flex-col justify-between space-y-4 p-4 sm:p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-xs font-semibold">SELF-HOST OR CONTRIBUTE</span>
-              <button
-                type="button"
-                onClick={() =>
-                  copy('docker build -t cikinotools . && docker run -d -p 8080:80 cikinotools', 'docker-cmd')
-                }
-                className="btn-secondary text-xs"
-                style={{ minHeight: '40px', padding: '0 0.85rem' }}
-              >
-                <CopyIcon size={14} />
-                <span>{copiedKey === 'docker-cmd' ? 'Copied' : 'Copy command'}</span>
-              </button>
-            </div>
-            <pre className="overflow-x-auto font-mono text-xs leading-relaxed">
-{`# Run locally with pnpm + Rust
-pnpm install && pnpm build:wasm && pnpm dev
-
-# Or self-host static Nginx container
-docker build -t cikinotools .
-docker run -d -p 8080:80 cikinotools`}
-            </pre>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

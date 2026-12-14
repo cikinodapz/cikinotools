@@ -13,21 +13,23 @@ import {
   ToolIcon,
 } from '../ui/Icons';
 
-export type LandingSection = 'top' | 'tools-directory' | 'architecture';
-
 interface AppShellProps {
+  activeView: 'home' | 'tools' | 'tool';
   activeToolId: string | null;
   theme: ThemeMode;
-  onSelectTool: (toolId: string | null, scrollTo?: LandingSection) => void;
+  onSelectTool: (toolId: string | null) => void;
+  onOpenTools: () => void;
   onToggleTheme: () => void;
   onOpenPalette: () => void;
   children: ReactNode;
 }
 
 export function AppShell({
+  activeView,
   activeToolId,
   theme,
   onSelectTool,
+  onOpenTools,
   onToggleTheme,
   onOpenPalette,
   children,
@@ -53,8 +55,16 @@ export function AppShell({
     };
   }, [mobileMenuOpen]);
 
-  const navigateLanding = (section: LandingSection) => {
-    onSelectTool(null, section);
+  const navigateLanding = () => {
+    onSelectTool(null);
+    if (mobileMenuOpen) {
+      setMobileMenuOpen(false);
+      mobileTriggerRef.current?.focus();
+    }
+  };
+
+  const navigateTools = () => {
+    onOpenTools();
     if (mobileMenuOpen) {
       setMobileMenuOpen(false);
       mobileTriggerRef.current?.focus();
@@ -79,7 +89,7 @@ export function AppShell({
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 sm:gap-3">
           <button
             type="button"
-            onClick={() => navigateLanding('top')}
+            onClick={navigateLanding}
             className="flex min-h-[44px] min-w-0 shrink-0 items-center gap-2 rounded-full px-1.5 py-1 text-left nav-item-transition sm:gap-2.5 sm:px-2"
             style={{ color: 'var(--text-primary)' }}
           >
@@ -103,26 +113,19 @@ export function AppShell({
           >
             <button
               type="button"
-              onClick={() => navigateLanding('top')}
-              aria-current={activeToolId === null ? 'page' : undefined}
+              onClick={navigateLanding}
+              aria-current={activeView === 'home' ? 'page' : undefined}
               className="nav-pill-item min-h-[40px] rounded-full px-4 text-sm font-medium nav-item-transition"
             >
               Home
             </button>
             <button
               type="button"
-              onClick={() => navigateLanding('tools-directory')}
-              aria-current={activeToolId !== null ? 'page' : undefined}
+              onClick={navigateTools}
+              aria-current={activeView === 'tools' || activeView === 'tool' ? 'page' : undefined}
               className="nav-pill-item min-h-[40px] rounded-full px-4 text-sm font-medium nav-item-transition"
             >
               Tools
-            </button>
-            <button
-              type="button"
-              onClick={() => navigateLanding('architecture')}
-              className="nav-pill-item min-h-[40px] rounded-full px-4 text-sm font-medium nav-item-transition"
-            >
-              Architecture
             </button>
 
             <span
@@ -243,8 +246,8 @@ export function AppShell({
               <div className="space-y-1.5">
                 <button
                   type="button"
-                  onClick={() => navigateLanding('top')}
-                  aria-current={activeToolId === null ? 'page' : undefined}
+                  onClick={navigateLanding}
+                  aria-current={activeView === 'home' ? 'page' : undefined}
                   className="tab-pill w-full justify-start gap-3 px-4 text-left nav-item-transition"
                 >
                   <HomeGridIcon size={16} />
@@ -252,10 +255,12 @@ export function AppShell({
                 </button>
                 <button
                   type="button"
-                  onClick={() => navigateLanding('architecture')}
+                  onClick={navigateTools}
+                  aria-current={activeView === 'tools' ? 'page' : undefined}
                   className="tab-pill w-full justify-start gap-3 px-4 text-left nav-item-transition"
                 >
-                  <span>Architecture & Self-Host</span>
+                  <ToolIcon name="qr" size={16} />
+                  <span>Tools Directory</span>
                 </button>
               </div>
 
@@ -278,7 +283,6 @@ export function AppShell({
                             <ToolIcon name={tool.iconName} size={16} />
                             <span className="truncate">{tool.shortName}</span>
                           </span>
-                          <span className="font-mono text-xs opacity-80">{tool.engine}</span>
                         </button>
                       </li>
                     );
@@ -320,7 +324,7 @@ export function AppShell({
             <strong className="font-display font-semibold" style={{ color: 'var(--text-primary)' }}>
               CikinoTools
             </strong>{' '}
-            · Open-source MIT toolkit · Rust WebAssembly + React
+            · Open-source local-first utility workbench
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <span>Zero servers, zero uploads, offline PWA.</span>

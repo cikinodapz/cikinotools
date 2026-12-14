@@ -160,7 +160,7 @@ export default function ImageOptimizerTool() {
     <div className="space-y-6">
       <div className="border-b pb-5" style={{ borderColor: 'var(--border-subtle)' }}>
         <p className="font-mono text-xs" style={{ color: 'var(--text-secondary)' }}>
-          02 · Media · Rust/Wasm + Web Worker
+          02 · Media
         </p>
         <h1 className="heading-fluid mt-1.5 font-bold" style={{ color: 'var(--text-primary)' }}>
           Image Optimizer & Converter
