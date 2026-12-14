@@ -217,7 +217,7 @@ export default function QrStudioTool({
       <div className="flex flex-wrap items-end justify-between gap-4 border-b pb-5" style={{ borderColor: 'var(--border-subtle)' }}>
         <div className="space-y-1.5">
           <p className="font-mono text-xs" style={{ color: 'var(--text-secondary)' }}>
-            01 · Share &amp; Links
+            Share &amp; Links
           </p>
           <h1 className="heading-fluid font-bold" style={{ color: 'var(--text-primary)' }}>
             QR Code Studio

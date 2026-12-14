@@ -250,7 +250,7 @@ export function ToolsPage({
   return (
     <div className="space-y-4 pb-8 sm:space-y-5">
       <section
-        className="flex flex-col gap-4 border-b pb-5 lg:flex-row lg:items-end lg:justify-between"
+        className="border-b pb-5"
         style={{ borderColor: 'var(--border-subtle)' }}
       >
         <div className="min-w-0 space-y-1.5">
@@ -265,47 +265,11 @@ export function ToolsPage({
             step through the cards, and pin your daily utilities.
           </p>
         </div>
-
-        <div className="w-full shrink-0 lg:w-80">
-          <label htmlFor="tools-page-search" className="field-label">
-            Search tools
-          </label>
-          <div className="relative flex items-center">
-            <SearchIcon
-              size={16}
-              className="pointer-events-none absolute left-3.5"
-              style={{ color: 'var(--text-secondary)' }}
-            />
-            <input
-              id="tools-page-search"
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="qr, webp, utm, sha256, csv..."
-              className="field-input"
-              style={{
-                paddingLeft: '2.5rem',
-                paddingRight: query ? '2.75rem' : undefined,
-              }}
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                aria-label="Clear search query"
-                className="absolute right-0.5 inline-flex h-11 w-11 items-center justify-center rounded-lg nav-item-transition"
-                style={{ color: 'var(--text-secondary)' }}
-              >
-                <CloseIcon size={15} />
-              </button>
-            )}
-          </div>
-        </div>
       </section>
 
       <section aria-label="Filter tools" className="space-y-3">
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
             {(['All', ...TOOL_CATEGORIES] as const).map((cat) => {
               const active = selectedCategory === cat;
               return (
@@ -320,10 +284,8 @@ export function ToolsPage({
                 </button>
               );
             })}
-          </div>
 
-          {pinnedTools.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2">
+            {pinnedTools.length > 0 && (
               <button
                 type="button"
                 onClick={() => setOnlyPinned((prev) => !prev)}
@@ -333,8 +295,44 @@ export function ToolsPage({
                 <PinIcon size={14} filled={onlyPinned} />
                 <span>Pinned ({pinnedTools.length})</span>
               </button>
+            )}
+          </div>
+
+          <div className="w-full shrink-0 lg:w-72 xl:w-80">
+            <label htmlFor="tools-page-search" className="sr-only">
+              Search tools
+            </label>
+            <div className="relative flex items-center">
+              <SearchIcon
+                size={16}
+                className="pointer-events-none absolute left-3.5"
+                style={{ color: 'var(--text-secondary)' }}
+              />
+              <input
+                id="tools-page-search"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search tools (qr, webp, utm...)"
+                className="field-input"
+                style={{
+                  paddingLeft: '2.5rem',
+                  paddingRight: query ? '2.75rem' : undefined,
+                }}
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  aria-label="Clear search query"
+                  className="absolute right-0.5 inline-flex h-11 w-11 items-center justify-center rounded-lg nav-item-transition"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  <CloseIcon size={15} />
+                </button>
+              )}
             </div>
-          )}
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
