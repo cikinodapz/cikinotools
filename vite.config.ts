@@ -16,8 +16,8 @@ export default defineConfig({
         short_name: 'CikinoTools',
         description:
           'Local-first productivity tools powered by Rust WebAssembly. Runs entirely in your browser.',
-        theme_color: '#1c1917',
-        background_color: '#faf8f5',
+        theme_color: '#0B0E11',
+        background_color: '#0B0E11',
         display: 'standalone',
         icons: [
           {

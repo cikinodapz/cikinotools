@@ -161,6 +161,23 @@ export function HomeGridIcon(props: IconProps) {
   );
 }
 
+export function BrandMarkIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M9 4v16M9 11h12" />
+    </BaseIcon>
+  );
+}
+
+export function GitHubIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19.5 4.77 5.07 5.07 0 0 0 19.41 1S18.23.65 15.5 2.48a13.38 13.38 0 0 0-7 0C5.77.65 4.59 1 4.59 1A5.07 5.07 0 0 0 4.5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8.5 18.13V22" />
+    </BaseIcon>
+  );
+}
+
 export function ToolIcon({ name, size = 18 }: { name: 'qr' | 'image' | 'link' | 'json' | 'hash'; size?: number }) {
   switch (name) {
     case 'qr':

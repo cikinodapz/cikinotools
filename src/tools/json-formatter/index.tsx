@@ -97,11 +97,11 @@ export default function JsonFormatterTool() {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setMode(item.id)}
-                className="min-h-[44px] rounded-[4px] border px-4 text-sm font-medium nav-item-transition"
+                className="min-h-[44px] rounded-full border px-4 text-sm font-medium nav-item-transition"
                 style={{
-                  backgroundColor: selected ? 'var(--text-primary)' : 'var(--bg-surface)',
-                  color: selected ? 'var(--bg-surface)' : 'var(--text-primary)',
-                  borderColor: selected ? 'var(--text-primary)' : 'var(--border-control)',
+                  backgroundColor: selected ? 'var(--cta-solid-bg)' : 'var(--glass-pill)',
+                  color: selected ? 'var(--cta-solid-fg)' : 'var(--text-primary)',
+                  borderColor: selected ? 'var(--cta-solid-bg)' : 'var(--glass-border)',
                 }}
               >
                 {item.label}
@@ -224,23 +224,15 @@ export default function JsonFormatterTool() {
             </div>
           ) : !outcome.output ? (
             <div
-              className="flex min-h-[280px] flex-1 items-center justify-center rounded-[4px] border p-6 text-center text-sm"
-              style={{
-                borderColor: 'var(--border-subtle)',
-                backgroundColor: 'var(--bg-muted)',
-                color: 'var(--text-secondary)',
-              }}
+              className="glass-inset-box flex min-h-[280px] flex-1 items-center justify-center p-6 text-center text-sm"
+              style={{ color: 'var(--text-secondary)' }}
             >
               Paste input on the left or click Load sample to inspect formatted output.
             </div>
           ) : (
             <pre
-              className="min-h-[280px] max-h-[420px] flex-1 overflow-auto rounded-[4px] border p-4 font-mono text-xs leading-relaxed"
-              style={{
-                borderColor: 'var(--border-subtle)',
-                backgroundColor: 'var(--bg-muted)',
-                color: 'var(--text-primary)',
-              }}
+              className="glass-inset-box min-h-[280px] max-h-[420px] flex-1 overflow-auto p-4 font-mono text-xs leading-relaxed"
+              style={{ color: 'var(--text-primary)' }}
             >
               {outcome.output}
             </pre>

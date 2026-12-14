@@ -171,11 +171,11 @@ export default function HashPasswordTool() {
               role="tab"
               aria-selected={selected}
               onClick={() => setTab(item.id)}
-              className="min-h-[44px] rounded-[4px] border px-4 text-sm font-medium nav-item-transition"
+              className="min-h-[44px] rounded-full border px-4 text-sm font-medium nav-item-transition"
               style={{
-                backgroundColor: selected ? 'var(--text-primary)' : 'var(--bg-surface)',
-                color: selected ? 'var(--bg-surface)' : 'var(--text-primary)',
-                borderColor: selected ? 'var(--text-primary)' : 'var(--border-control)',
+                backgroundColor: selected ? 'var(--cta-solid-bg)' : 'var(--glass-pill)',
+                color: selected ? 'var(--cta-solid-fg)' : 'var(--text-primary)',
+                borderColor: selected ? 'var(--cta-solid-bg)' : 'var(--glass-border)',
               }}
             >
               {item.label}
@@ -279,12 +279,8 @@ export default function HashPasswordTool() {
               </p>
             ) : !hashResult ? (
               <div
-                className="rounded-[4px] border p-6 text-center text-sm"
-                style={{
-                  borderColor: 'var(--border-subtle)',
-                  backgroundColor: 'var(--bg-muted)',
-                  color: 'var(--text-secondary)',
-                }}
+                className="glass-inset-box p-6 text-center text-sm"
+                style={{ color: 'var(--text-secondary)' }}
               >
                 Choose a file or enter text on the left to calculate SHA-256, SHA-512, and BLAKE3
                 digests.
@@ -300,11 +296,7 @@ export default function HashPasswordTool() {
                 ).map(([label, value]) => (
                   <div
                     key={label}
-                    className="rounded-[4px] border p-3"
-                    style={{
-                      borderColor: 'var(--border-subtle)',
-                      backgroundColor: 'var(--bg-muted)',
-                    }}
+                    className="glass-inset-box p-3"
                   >
                     <div className="mb-1.5 flex items-center justify-between gap-2">
                       <span className="font-mono text-xs font-semibold">{label}</span>
@@ -510,12 +502,8 @@ export default function HashPasswordTool() {
             ) : pwResult ? (
               <>
                 <div
-                  className="break-all rounded-[4px] border p-4 font-mono text-base font-semibold"
-                  style={{
-                    borderColor: 'var(--border-subtle)',
-                    backgroundColor: 'var(--bg-muted)',
-                    color: 'var(--text-primary)',
-                  }}
+                  className="glass-inset-box break-all p-4 font-mono text-base font-semibold"
+                  style={{ color: 'var(--text-primary)' }}
                 >
                   {pwResult.password}
                 </div>

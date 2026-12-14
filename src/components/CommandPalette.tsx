@@ -16,7 +16,7 @@ export function CommandPalette({ open, onClose, onSelectTool }: CommandPalettePr
 
   const items = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const matchedTools = TOOLS.filter((tool) => {
+    return TOOLS.filter((tool) => {
       if (!q) return true;
       return (
         tool.name.toLowerCase().includes(q) ||
@@ -25,7 +25,6 @@ export function CommandPalette({ open, onClose, onSelectTool }: CommandPalettePr
         tool.keywords.some((kw) => kw.toLowerCase().includes(q))
       );
     });
-    return matchedTools;
   }, [query]);
 
   useEffect(() => {
@@ -76,7 +75,7 @@ export function CommandPalette({ open, onClose, onSelectTool }: CommandPalettePr
   return (
     <div
       className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-[10vh]"
-      style={{ backgroundColor: 'rgba(20, 18, 16, 0.56)' }}
+      style={{ backgroundColor: 'rgba(6, 8, 10, 0.68)', backdropFilter: 'blur(6px)' }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -85,12 +84,8 @@ export function CommandPalette({ open, onClose, onSelectTool }: CommandPalettePr
         role="dialog"
         aria-modal="true"
         aria-label="Quick tool switcher"
-        className="w-full max-w-xl overflow-hidden rounded-[8px] border"
-        style={{
-          backgroundColor: 'var(--bg-surface)',
-          borderColor: 'var(--border-control)',
-          boxShadow: 'var(--shadow-overlay)',
-        }}
+        className="workbench-panel w-full max-w-xl overflow-hidden"
+        style={{ boxShadow: 'var(--shadow-glass)' }}
       >
         <div
           className="flex items-center gap-3 border-b px-4 py-3"
@@ -114,9 +109,9 @@ export function CommandPalette({ open, onClose, onSelectTool }: CommandPalettePr
             type="button"
             onClick={onClose}
             aria-label="Close quick switcher"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border"
             style={{
-              borderColor: 'var(--border-subtle)',
+              borderColor: 'var(--glass-border)',
               color: 'var(--text-primary)',
             }}
           >
@@ -132,10 +127,10 @@ export function CommandPalette({ open, onClose, onSelectTool }: CommandPalettePr
                 onSelectTool(null);
                 onClose();
               }}
-              className="mb-1 flex min-h-[44px] w-full items-center justify-between gap-3 rounded-[4px] px-3 py-2 text-left text-sm nav-item-transition"
+              className="mb-1 flex min-h-[44px] w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2 text-left text-sm nav-item-transition"
               style={{ color: 'var(--text-primary)' }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = 'var(--bg-muted)';
+                e.currentTarget.style.backgroundColor = 'var(--glass-pill)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.backgroundColor = 'transparent';
@@ -143,10 +138,10 @@ export function CommandPalette({ open, onClose, onSelectTool }: CommandPalettePr
             >
               <span className="flex items-center gap-3 font-medium">
                 <HomeGridIcon size={16} />
-                All Tools Overview
+                Landing & Live Workbench
               </span>
               <span className="font-mono text-xs" style={{ color: 'var(--text-secondary)' }}>
-                Directory
+                Home
               </span>
             </button>
           )}
@@ -177,7 +172,7 @@ export function CommandPalette({ open, onClose, onSelectTool }: CommandPalettePr
                       type="button"
                       onClick={() => choose(tool)}
                       onMouseEnter={() => setActiveIndex(index)}
-                      className="flex min-h-[48px] w-full items-center justify-between gap-3 rounded-[4px] px-3 py-2.5 text-left nav-item-transition"
+                      className="flex min-h-[48px] w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left nav-item-transition"
                       style={{
                         backgroundColor: isSelected ? 'var(--accent-tint)' : 'transparent',
                         color: 'var(--text-primary)',
@@ -188,10 +183,10 @@ export function CommandPalette({ open, onClose, onSelectTool }: CommandPalettePr
                     >
                       <span className="flex min-w-0 items-center gap-3">
                         <span
-                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border"
+                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border"
                           style={{
-                            borderColor: 'var(--border-subtle)',
-                            backgroundColor: 'var(--bg-surface)',
+                            borderColor: 'var(--glass-border)',
+                            backgroundColor: 'var(--glass-pill)',
                           }}
                         >
                           <ToolIcon name={tool.iconName} size={16} />
@@ -226,7 +221,7 @@ export function CommandPalette({ open, onClose, onSelectTool }: CommandPalettePr
           className="flex flex-wrap items-center justify-between gap-2 border-t px-4 py-2.5 text-xs"
           style={{
             borderColor: 'var(--border-subtle)',
-            backgroundColor: 'var(--bg-muted)',
+            backgroundColor: 'var(--glass-inset)',
             color: 'var(--text-secondary)',
           }}
         >

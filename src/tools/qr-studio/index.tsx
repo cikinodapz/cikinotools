@@ -264,11 +264,11 @@ export default function QrStudioTool({
                     role="tab"
                     aria-selected={selected}
                     onClick={() => setMode(m.id)}
-                    className="min-h-[44px] rounded-[4px] border px-3.5 text-sm font-medium nav-item-transition"
+                    className="min-h-[44px] rounded-full border px-4 text-sm font-medium nav-item-transition"
                     style={{
-                      backgroundColor: selected ? 'var(--text-primary)' : 'var(--bg-surface)',
-                      color: selected ? 'var(--bg-surface)' : 'var(--text-primary)',
-                      borderColor: selected ? 'var(--text-primary)' : 'var(--border-control)',
+                      backgroundColor: selected ? 'var(--cta-solid-bg)' : 'var(--glass-pill)',
+                      color: selected ? 'var(--cta-solid-fg)' : 'var(--text-primary)',
+                      borderColor: selected ? 'var(--cta-solid-bg)' : 'var(--glass-border)',
                     }}
                   >
                     {m.label}
@@ -480,8 +480,8 @@ export default function QrStudioTool({
                   type="color"
                   value={fgColor}
                   onChange={(e) => setFgColor(e.target.value)}
-                  className="h-11 w-14 rounded-[4px] border p-1"
-                  style={{ borderColor: 'var(--border-control)', backgroundColor: 'var(--bg-surface)' }}
+                  className="h-11 w-14 rounded-[10px] border p-1"
+                  style={{ borderColor: 'var(--border-control)', backgroundColor: 'var(--glass-inset)' }}
                 />
                 <input
                   type="text"
@@ -503,8 +503,8 @@ export default function QrStudioTool({
                   type="color"
                   value={bgColor}
                   onChange={(e) => setBgColor(e.target.value)}
-                  className="h-11 w-14 rounded-[4px] border p-1"
-                  style={{ borderColor: 'var(--border-control)', backgroundColor: 'var(--bg-surface)' }}
+                  className="h-11 w-14 rounded-[10px] border p-1"
+                  style={{ borderColor: 'var(--border-control)', backgroundColor: 'var(--glass-inset)' }}
                 />
                 <input
                   type="text"
@@ -608,11 +608,7 @@ export default function QrStudioTool({
           </div>
 
           <div
-            className="flex min-h-[300px] items-center justify-center rounded-[4px] border p-5"
-            style={{
-              borderColor: 'var(--border-subtle)',
-              backgroundColor: 'var(--bg-muted)',
-            }}
+            className="glass-inset-box flex min-h-[300px] items-center justify-center p-5"
           >
             {renderError ? (
               <div role="alert" className="max-w-sm text-center">
@@ -698,12 +694,8 @@ export default function QrStudioTool({
                 Encoded string
               </p>
               <pre
-                className="max-h-28 overflow-auto break-all rounded-[4px] border p-3 font-mono text-xs"
-                style={{
-                  borderColor: 'var(--border-subtle)',
-                  backgroundColor: 'var(--bg-muted)',
-                  color: 'var(--text-primary)',
-                }}
+                className="glass-inset-box max-h-28 overflow-auto break-all p-3 font-mono text-xs"
+                style={{ color: 'var(--text-primary)' }}
               >
                 {effectivePayload}
               </pre>

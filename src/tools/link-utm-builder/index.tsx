@@ -81,11 +81,11 @@ export default function LinkUtmBuilderTool({ onSendToTool }: ToolComponentProps)
               role="tab"
               aria-selected={selected}
               onClick={() => setTab(item.id)}
-              className="min-h-[44px] rounded-[4px] border px-4 text-sm font-medium nav-item-transition"
+              className="min-h-[44px] rounded-full border px-4 text-sm font-medium nav-item-transition"
               style={{
-                backgroundColor: selected ? 'var(--text-primary)' : 'var(--bg-surface)',
-                color: selected ? 'var(--bg-surface)' : 'var(--text-primary)',
-                borderColor: selected ? 'var(--text-primary)' : 'var(--border-control)',
+                backgroundColor: selected ? 'var(--cta-solid-bg)' : 'var(--glass-pill)',
+                color: selected ? 'var(--cta-solid-fg)' : 'var(--text-primary)',
+                borderColor: selected ? 'var(--cta-solid-bg)' : 'var(--glass-border)',
               }}
             >
               {item.label}
@@ -258,23 +258,15 @@ export default function LinkUtmBuilderTool({ onSendToTool }: ToolComponentProps)
             </div>
           ) : !activeOutput ? (
             <div
-              className="rounded-[4px] border p-6 text-center text-sm"
-              style={{
-                borderColor: 'var(--border-subtle)',
-                backgroundColor: 'var(--bg-muted)',
-                color: 'var(--text-secondary)',
-              }}
+              className="glass-inset-box p-6 text-center text-sm"
+              style={{ color: 'var(--text-secondary)' }}
             >
               Fill in the fields on the left to generate a ready-to-share link.
             </div>
           ) : (
             <pre
-              className="max-h-48 overflow-auto break-all rounded-[4px] border p-4 font-mono text-sm"
-              style={{
-                borderColor: 'var(--border-subtle)',
-                backgroundColor: 'var(--bg-muted)',
-                color: 'var(--text-primary)',
-              }}
+              className="glass-inset-box max-h-48 overflow-auto break-all p-4 font-mono text-sm"
+              style={{ color: 'var(--text-primary)' }}
             >
               {activeOutput}
             </pre>

@@ -1,6 +1,6 @@
 import { Suspense, useCallback, useEffect, useState } from 'react';
 import { CommandPalette } from '@/components/CommandPalette';
-import { AppShell } from '@/components/layout/AppShell';
+import { AppShell, type LandingSection } from '@/components/layout/AppShell';
 import { WorkbenchHome } from '@/components/WorkbenchHome';
 import { findToolById } from '@/core/registry';
 import type { ToolTransferPayload } from '@/core/types';
@@ -21,13 +21,21 @@ export function App() {
   const { theme, toggleTheme } = useTheme();
 
   const selectTool = useCallback(
-    (toolId: string | null) => {
+    (toolId: string | null, scrollTo?: LandingSection) => {
       setActiveToolId(toolId);
       if (toolId) {
         recordVisit(toolId);
         window.history.replaceState(null, '', `#/${toolId}`);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        window.setTimeout(() => {
+          if (scrollTo && scrollTo !== 'top') {
+            document.getElementById(scrollTo)?.scrollIntoView({ behavior: 'smooth' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }, 20);
       }
     },
     [recordVisit],

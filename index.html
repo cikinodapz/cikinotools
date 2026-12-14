@@ -7,23 +7,23 @@
       name="description"
       content="CikinoTools is a local-first, zero-backend productivity toolkit powered by Rust WebAssembly and React. Runs directly in your browser."
     />
-    <meta name="theme-color" content="#FAF8F5" />
+    <meta name="theme-color" content="#0B0E11" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     />
     <title>CikinoTools | Local-first workbench</title>
     <script>
       (function () {
         try {
           var saved = localStorage.getItem('cikinotools.theme.v1');
-          var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
+          var theme = saved === 'dark' || saved === 'light' ? saved : 'dark';
           document.documentElement.setAttribute('data-theme', theme);
         } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.setAttribute('data-theme', 'dark');
         }
       })();
     </script>

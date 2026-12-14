@@ -11,7 +11,7 @@ function getInitialTheme(): ThemeMode {
       return attr;
     }
   }
-  return 'light';
+  return 'dark';
 }
 
 export function useTheme() {
@@ -21,7 +21,7 @@ export function useTheme() {
     document.documentElement.setAttribute('data-theme', theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#141210' : '#FAF8F5');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#0B0E11' : '#F4F3EF');
     }
     try {
       localStorage.setItem(THEME_KEY, theme);

@@ -257,7 +257,7 @@ export default function ImageOptimizerTool() {
         style={{
           borderWidth: '2px',
           borderColor: dragActive ? 'var(--accent)' : 'var(--border-control)',
-          backgroundColor: dragActive ? 'var(--accent-tint)' : 'var(--bg-surface)',
+          backgroundColor: dragActive ? 'var(--accent-tint)' : 'var(--glass-bg)',
         }}
       >
         <p className="text-base font-semibold" style={{ color: 'var(--text-primary)' }}>
