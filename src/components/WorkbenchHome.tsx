@@ -51,7 +51,7 @@ export function WorkbenchHome({
     loadWasm()
       .then((wasm) => {
         if (cancelled) return;
-        setSpecimenQrSvg(wasm.generate_qr_svg(text, 'M', '#111418', '#F8FAFC', true, 220));
+        setSpecimenQrSvg(wasm.generate_qr_svg(text, 'M', '#0F1A26', '#E2E8F0', true, 220));
       })
       .catch(() => {
         if (!cancelled) setSpecimenQrSvg('');
@@ -363,10 +363,10 @@ export function WorkbenchHome({
                   {specimenQrSvg ? (
                     <>
                       <div
-                        className="w-36 overflow-hidden rounded-xl border p-2 sm:w-40 [&_svg]:block [&_svg]:h-auto [&_svg]:w-full"
+                        className="w-36 overflow-hidden rounded-xl border p-1.5 sm:w-40 [&_svg]:block [&_svg]:h-auto [&_svg]:w-full"
                         style={{
                           borderColor: 'var(--glass-border)',
-                          backgroundColor: '#F8FAFC',
+                          backgroundColor: '#E2E8F0',
                         }}
                         dangerouslySetInnerHTML={{ __html: specimenQrSvg }}
                       />
