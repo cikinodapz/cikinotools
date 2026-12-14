@@ -70,17 +70,17 @@ export function AppShell({
   };
 
   return (
-    <div className="flex min-h-[100dvh] flex-col">
+    <div className="flex min-h-[100dvh] w-full max-w-full flex-col overflow-x-clip">
       <a href="#main-workspace" className="skip-link">
         Skip to main workspace
       </a>
 
-      <header className="sticky top-0 z-40 px-4 pt-4 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
+      <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4 lg:px-8">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 sm:gap-3">
           <button
             type="button"
             onClick={() => navigateLanding('top')}
-            className="flex min-h-[44px] items-center gap-2.5 rounded-full px-2 py-1 text-left nav-item-transition"
+            className="flex min-h-[44px] min-w-0 shrink-0 items-center gap-2 rounded-full px-1.5 py-1 text-left nav-item-transition sm:gap-2.5 sm:px-2"
             style={{ color: 'var(--text-primary)' }}
           >
             <span
@@ -105,11 +105,7 @@ export function AppShell({
               type="button"
               onClick={() => navigateLanding('top')}
               aria-current={activeToolId === null ? 'page' : undefined}
-              className="min-h-[40px] rounded-full px-4 text-sm font-semibold nav-item-transition"
-              style={{
-                backgroundColor: activeToolId === null ? 'var(--cta-solid-bg)' : 'transparent',
-                color: activeToolId === null ? 'var(--cta-solid-fg)' : 'var(--text-primary)',
-              }}
+              className="nav-pill-item min-h-[40px] rounded-full px-4 text-sm font-medium nav-item-transition"
             >
               Home
             </button>
@@ -117,25 +113,14 @@ export function AppShell({
               type="button"
               onClick={() => navigateLanding('tools-directory')}
               aria-current={activeToolId !== null ? 'page' : undefined}
-              className="min-h-[40px] rounded-full px-4 text-sm font-medium nav-item-transition"
-              style={{
-                backgroundColor: activeToolId !== null ? 'var(--cta-solid-bg)' : 'transparent',
-                color: activeToolId !== null ? 'var(--cta-solid-fg)' : 'var(--text-primary)',
-              }}
+              className="nav-pill-item min-h-[40px] rounded-full px-4 text-sm font-medium nav-item-transition"
             >
               Tools
             </button>
             <button
               type="button"
               onClick={() => navigateLanding('architecture')}
-              className="min-h-[40px] rounded-full px-4 text-sm font-medium nav-item-transition"
-              style={{ color: 'var(--text-primary)' }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = 'var(--glass-pill-hover)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'transparent';
-              }}
+              className="nav-pill-item min-h-[40px] rounded-full px-4 text-sm font-medium nav-item-transition"
             >
               Architecture
             </button>
@@ -150,14 +135,7 @@ export function AppShell({
               type="button"
               onClick={onOpenPalette}
               aria-label="Open quick tool switcher (Ctrl+K)"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full nav-item-transition"
-              style={{ color: 'var(--text-primary)' }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = 'var(--glass-pill-hover)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'transparent';
-              }}
+              className="nav-pill-item inline-flex h-10 w-10 items-center justify-center rounded-full nav-item-transition"
             >
               <SearchIcon size={17} />
             </button>
@@ -166,20 +144,13 @@ export function AppShell({
               type="button"
               onClick={onToggleTheme}
               aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full nav-item-transition"
-              style={{ color: 'var(--text-primary)' }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = 'var(--glass-pill-hover)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'transparent';
-              }}
+              className="nav-pill-item inline-flex h-10 w-10 items-center justify-center rounded-full nav-item-transition"
             >
               {theme === 'light' ? <MoonIcon size={17} /> : <SunIcon size={17} />}
             </button>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 md:hidden lg:flex">
             <a
               href="https://github.com/cikinodapz/cikinotools"
               target="_blank"
@@ -190,13 +161,12 @@ export function AppShell({
               <span>GitHub</span>
             </a>
 
-            <div className="glass-nav-pill flex items-center gap-1 p-1 md:hidden">
+            <div className="glass-nav-pill flex items-center gap-0.5 p-1 sm:gap-1 md:hidden">
               <button
                 type="button"
                 onClick={onOpenPalette}
                 aria-label="Open quick tool switcher (Ctrl+K)"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full"
-                style={{ color: 'var(--text-primary)' }}
+                className="nav-pill-item inline-flex h-11 w-10 items-center justify-center rounded-full nav-item-transition sm:w-11"
               >
                 <SearchIcon size={17} />
               </button>
@@ -204,8 +174,7 @@ export function AppShell({
                 type="button"
                 onClick={onToggleTheme}
                 aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full"
-                style={{ color: 'var(--text-primary)' }}
+                className="nav-pill-item inline-flex h-11 w-10 items-center justify-center rounded-full nav-item-transition sm:w-11"
               >
                 {theme === 'light' ? <MoonIcon size={17} /> : <SunIcon size={17} />}
               </button>
@@ -215,14 +184,10 @@ export function AppShell({
                 onClick={() => setMobileMenuOpen(true)}
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-nav-drawer"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 text-sm font-semibold"
-                style={{
-                  backgroundColor: 'var(--cta-solid-bg)',
-                  color: 'var(--cta-solid-fg)',
-                }}
+                className="nav-pill-item nav-pill-item-active inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 text-sm font-semibold nav-item-transition"
               >
                 <MenuIcon size={16} />
-                <span>Menu</span>
+                <span className="hidden min-[380px]:inline">Menu</span>
               </button>
             </div>
           </div>
@@ -349,7 +314,7 @@ export function AppShell({
       <main
         id="main-workspace"
         tabIndex={-1}
-        className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:px-8 lg:py-10"
+        className="mx-auto w-full max-w-6xl flex-1 px-3 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10"
       >
         {children}
       </main>

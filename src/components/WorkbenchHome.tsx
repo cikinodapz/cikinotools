@@ -119,8 +119,8 @@ export function WorkbenchHome({
   };
 
   return (
-    <div className="space-y-20 pb-8">
-      <section className="mx-auto max-w-4xl pt-4 text-center sm:pt-8">
+    <div className="space-y-12 pb-8 sm:space-y-16 lg:space-y-20">
+      <section className="mx-auto max-w-4xl pt-2 text-center sm:pt-6 lg:pt-8">
         <h1 className="hero-display font-bold" style={{ color: 'var(--text-primary)' }}>
           Everyday utilities with{' '}
           <em className="font-serif-accent" style={{ color: 'var(--accent)' }}>
@@ -136,18 +136,18 @@ export function WorkbenchHome({
           Generate QR codes, compress images, clean links, and verify checksums with zero login.
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-7 flex flex-col items-stretch justify-center gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <button
             type="button"
             onClick={() => onSelectTool('qr-studio')}
-            className="btn-primary"
+            className="btn-primary w-full sm:w-auto"
           >
             Launch QR Studio
           </button>
           <button
             type="button"
             onClick={() => scrollToSection('tools-directory')}
-            className="btn-secondary"
+            className="btn-secondary w-full sm:w-auto"
           >
             Browse All Tools
           </button>
@@ -155,7 +155,7 @@ export function WorkbenchHome({
             href="https://github.com/cikinodapz/cikinotools"
             target="_blank"
             rel="noreferrer"
-            className="btn-secondary"
+            className="btn-secondary w-full sm:w-auto"
           >
             <GitHubIcon size={16} />
             <span>GitHub Repo</span>
@@ -226,8 +226,8 @@ export function WorkbenchHome({
             </button>
           </div>
 
-          <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-2 lg:items-stretch">
-            <div className="flex flex-col justify-between space-y-5">
+          <div className="grid gap-6 p-4 sm:p-6 lg:grid-cols-2 lg:items-stretch lg:p-7">
+            <div className="flex min-w-0 flex-col justify-between space-y-5">
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2
@@ -369,8 +369,8 @@ export function WorkbenchHome({
               )}
             </div>
 
-            <div className="glass-inset-box flex flex-col justify-between p-4 sm:p-5">
-              <div className="mb-3 flex items-center justify-between gap-2">
+            <div className="glass-inset-box flex min-w-0 flex-col justify-between p-4 sm:p-5">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>
                   LOCAL OUTPUT
                 </span>
@@ -389,7 +389,7 @@ export function WorkbenchHome({
                 <div className="flex flex-1 flex-col items-center justify-center gap-3 py-2">
                   {specimenQrSvg ? (
                     <div
-                      className="w-44 overflow-hidden rounded-xl border p-2 [&_svg]:block [&_svg]:h-auto [&_svg]:w-full"
+                      className="w-40 overflow-hidden rounded-xl border p-2 sm:w-44 [&_svg]:block [&_svg]:h-auto [&_svg]:w-full"
                       style={{
                         borderColor: 'var(--glass-border)',
                         backgroundColor: '#FFFFFF',
@@ -583,9 +583,9 @@ network: "0 bytes uploaded"`}
                 >
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-3">
+                      <div className="flex min-w-0 items-center gap-3">
                         <span
-                          className="flex h-10 w-10 items-center justify-center rounded-xl border"
+                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border"
                           style={{
                             borderColor: 'var(--glass-border)',
                             backgroundColor: 'var(--glass-pill)',
@@ -594,7 +594,7 @@ network: "0 bytes uploaded"`}
                         >
                           <ToolIcon name={tool.iconName} size={18} />
                         </span>
-                        <div>
+                        <div className="min-w-0">
                           <h3
                             className="font-display text-lg font-bold"
                             style={{ color: 'var(--text-primary)' }}
@@ -647,7 +647,7 @@ network: "0 bytes uploaded"`}
                     <button
                       type="button"
                       onClick={() => onSelectTool(tool.id)}
-                      className="btn-primary text-sm"
+                      className="btn-primary w-full text-sm sm:w-auto"
                     >
                       Open tool
                     </button>
@@ -660,8 +660,8 @@ network: "0 bytes uploaded"`}
       </section>
 
       <section id="architecture" aria-labelledby="arch-heading" className="mx-auto max-w-5xl scroll-mt-24">
-        <div className="workbench-panel grid gap-6 p-6 sm:p-8 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="space-y-4">
+        <div className="workbench-panel grid gap-6 p-5 sm:p-7 lg:grid-cols-[1.1fr_0.9fr] lg:p-8">
+          <div className="min-w-0 space-y-4">
             <h2
               id="arch-heading"
               className="heading-fluid font-bold"
@@ -679,12 +679,12 @@ network: "0 bytes uploaded"`}
               the compiled Rust `.wasm` engine and offloads image re-encoding to a background Web
               Worker.
             </p>
-            <div className="flex flex-wrap gap-2.5 pt-1">
+            <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap">
               <a
                 href="https://github.com/cikinodapz/cikinotools"
                 target="_blank"
                 rel="noreferrer"
-                className="btn-primary text-sm"
+                className="btn-primary w-full text-sm sm:w-auto"
               >
                 <GitHubIcon size={16} />
                 <span>Explore Source on GitHub</span>
@@ -692,7 +692,7 @@ network: "0 bytes uploaded"`}
               <button
                 type="button"
                 onClick={() => onSelectTool('image-optimizer')}
-                className="btn-secondary text-sm"
+                className="btn-secondary w-full text-sm sm:w-auto"
               >
                 <DownloadIcon size={16} />
                 <span>Try Offline PWA Tools</span>
@@ -700,8 +700,8 @@ network: "0 bytes uploaded"`}
             </div>
           </div>
 
-          <div className="glass-inset-box flex flex-col justify-between space-y-4 p-4 sm:p-5">
-            <div className="flex items-center justify-between gap-2">
+          <div className="glass-inset-box flex min-w-0 flex-col justify-between space-y-4 p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono text-xs font-semibold">SELF-HOST OR CONTRIBUTE</span>
               <button
                 type="button"

@@ -74,7 +74,7 @@ export function CommandPalette({ open, onClose, onSelectTool }: CommandPalettePr
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-[10vh]"
+      className="fixed inset-0 z-50 flex items-start justify-center p-3 pt-4 sm:p-4 sm:pt-[10vh]"
       style={{ backgroundColor: 'rgba(6, 8, 10, 0.68)', backdropFilter: 'blur(6px)' }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -119,7 +119,7 @@ export function CommandPalette({ open, onClose, onSelectTool }: CommandPalettePr
           </button>
         </div>
 
-        <div className="max-h-[60vh] overflow-y-auto p-2">
+        <div className="max-h-[min(65dvh,420px)] overflow-y-auto p-2">
           {!query.trim() && (
             <button
               type="button"
@@ -204,7 +204,7 @@ export function CommandPalette({ open, onClose, onSelectTool }: CommandPalettePr
                         </span>
                       </span>
                       <span
-                        className="shrink-0 font-mono text-xs"
+                        className="hidden shrink-0 font-mono text-xs sm:inline"
                         style={{ color: 'var(--text-secondary)' }}
                       >
                         Enter

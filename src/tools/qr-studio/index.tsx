@@ -251,7 +251,7 @@ export default function QrStudioTool({
       )}
 
       <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
-        <div className="workbench-panel space-y-6 p-5 sm:p-6">
+        <div className="workbench-panel min-w-0 space-y-6 p-4 sm:p-6">
           <div>
             <p className="field-label">Payload type</p>
             <div className="flex flex-wrap gap-2" role="tablist" aria-label="QR payload presets">
@@ -566,7 +566,7 @@ export default function QrStudioTool({
                   type="file"
                   accept="image/png,image/jpeg,image/webp"
                   onChange={handleLogoUpload}
-                  className="field-input max-w-sm text-sm"
+                  className="field-input w-full min-w-0 text-sm sm:max-w-sm"
                 />
                 {logoName && (
                   <button type="button" onClick={clearLogo} className="btn-secondary text-sm">
@@ -597,8 +597,8 @@ export default function QrStudioTool({
           </div>
         </div>
 
-        <div className="workbench-panel space-y-5 p-5 sm:p-6">
-          <div className="flex items-center justify-between">
+        <div className="workbench-panel min-w-0 space-y-5 p-4 sm:p-6 lg:sticky lg:top-24">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-base font-bold" style={{ color: 'var(--text-primary)' }}>
               Live preview
             </h2>
@@ -608,7 +608,7 @@ export default function QrStudioTool({
           </div>
 
           <div
-            className="glass-inset-box flex min-h-[300px] items-center justify-center p-5"
+            className="glass-inset-box flex min-h-[240px] items-center justify-center p-4 sm:min-h-[300px] sm:p-5"
           >
             {renderError ? (
               <div role="alert" className="max-w-sm text-center">
@@ -639,24 +639,24 @@ export default function QrStudioTool({
                 alt="Generated QR code with center logo"
                 width={300}
                 height={300}
-                className="h-auto w-full max-w-[300px] rounded-[4px] border"
+                className="h-auto w-full max-w-[240px] rounded-[4px] border sm:max-w-[300px]"
                 style={{ borderColor: 'var(--border-subtle)' }}
               />
             ) : (
               <div
-                className="w-full max-w-[300px] overflow-hidden rounded-[4px] border [&_svg]:block [&_svg]:h-auto [&_svg]:w-full"
+                className="w-full max-w-[240px] overflow-hidden rounded-[4px] border sm:max-w-[300px] [&_svg]:block [&_svg]:h-auto [&_svg]:w-full"
                 style={{ borderColor: 'var(--border-subtle)' }}
                 dangerouslySetInnerHTML={{ __html: svgOutput }}
               />
             )}
           </div>
 
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
             <button
               type="button"
               disabled={!effectivePayload || Boolean(renderError)}
               onClick={downloadPng}
-              className="btn-primary flex-1"
+              className="btn-primary w-full sm:flex-1"
             >
               <DownloadIcon size={16} />
               Download PNG
@@ -665,7 +665,7 @@ export default function QrStudioTool({
               type="button"
               disabled={!svgOutput || Boolean(renderError) || Boolean(logoBytes)}
               onClick={downloadSvg}
-              className="btn-secondary flex-1"
+              className="btn-secondary w-full sm:flex-1"
               title={logoBytes ? 'SVG export is disabled when raster center logo is attached' : undefined}
             >
               <DownloadIcon size={16} />

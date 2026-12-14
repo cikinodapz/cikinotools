@@ -95,7 +95,7 @@ export default function LinkUtmBuilderTool({ onSendToTool }: ToolComponentProps)
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
-        <div className="workbench-panel space-y-4 p-5 sm:p-6">
+        <div className="workbench-panel min-w-0 space-y-4 p-4 sm:p-6">
           {tab === 'whatsapp' && (
             <>
               <div>
@@ -239,7 +239,7 @@ export default function LinkUtmBuilderTool({ onSendToTool }: ToolComponentProps)
           )}
         </div>
 
-        <div className="workbench-panel space-y-4 p-5 sm:p-6">
+        <div className="workbench-panel min-w-0 space-y-4 p-4 sm:p-6">
           <h2 className="text-base font-bold" style={{ color: 'var(--text-primary)' }}>
             Generated link
           </h2>
@@ -272,12 +272,12 @@ export default function LinkUtmBuilderTool({ onSendToTool }: ToolComponentProps)
             </pre>
           )}
 
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
             <button
               type="button"
               disabled={!activeOutput}
               onClick={() => copy(activeOutput, 'link-output')}
-              className="btn-primary flex-1"
+              className="btn-primary w-full sm:flex-1"
             >
               <CopyIcon size={16} />
               {copiedKey === 'link-output' ? 'Copied link' : 'Copy link'}
@@ -292,7 +292,7 @@ export default function LinkUtmBuilderTool({ onSendToTool }: ToolComponentProps)
                   sourceLabel: 'Link, WA & UTM Builder',
                 })
               }
-              className="btn-secondary flex-1"
+              className="btn-secondary w-full sm:flex-1"
             >
               <QrIcon size={16} />
               Turn into QR

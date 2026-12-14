@@ -186,7 +186,7 @@ export default function HashPasswordTool() {
 
       {tab === 'hash' && (
         <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr] lg:items-start">
-          <div className="workbench-panel space-y-4 p-5 sm:p-6">
+          <div className="workbench-panel min-w-0 space-y-4 p-4 sm:p-6">
             <div>
               <label htmlFor="hash-file-input" className="field-label">
                 Hash a local file (never uploaded)
@@ -196,7 +196,7 @@ export default function HashPasswordTool() {
                   id="hash-file-input"
                   type="file"
                   onChange={handleFileChecksum}
-                  className="field-input text-sm"
+                  className="field-input w-full min-w-0 flex-1 text-sm"
                 />
                 {hashFileName && (
                   <button type="button" onClick={clearFileMode} className="btn-secondary text-sm">
@@ -257,7 +257,7 @@ export default function HashPasswordTool() {
             </div>
           </div>
 
-          <div className="workbench-panel space-y-4 p-5 sm:p-6">
+          <div className="workbench-panel min-w-0 space-y-4 p-4 sm:p-6">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-bold" style={{ color: 'var(--text-primary)' }}>
                 Digests
@@ -322,8 +322,8 @@ export default function HashPasswordTool() {
       )}
 
       {tab === 'uuid' && (
-        <div className="workbench-panel space-y-5 p-5 sm:p-6">
-          <div className="flex flex-wrap items-end gap-4">
+        <div className="workbench-panel space-y-5 p-4 sm:p-6">
+          <div className="grid gap-4 sm:flex sm:flex-wrap sm:items-end">
             <div>
               <label htmlFor="uuid-version" className="field-label">
                 Version
@@ -332,7 +332,7 @@ export default function HashPasswordTool() {
                 id="uuid-version"
                 value={uuidVersion}
                 onChange={(e) => setUuidVersion(e.target.value as 'v4' | 'v7')}
-                className="field-input w-56"
+                className="field-input w-full sm:w-56"
               >
                 <option value="v7">UUID v7 (time-ordered)</option>
                 <option value="v4">UUID v4 (random)</option>
@@ -350,22 +350,24 @@ export default function HashPasswordTool() {
                 max={50}
                 value={uuidCount}
                 onChange={(e) => setUuidCount(Math.max(1, Math.min(50, Number(e.target.value) || 1)))}
-                className="field-input w-28 font-mono"
+                className="field-input w-full font-mono sm:w-28"
               />
             </div>
 
-            <button type="button" onClick={() => void generateUuids()} className="btn-primary">
-              Generate UUIDs
-            </button>
-            <button
-              type="button"
-              disabled={uuids.length === 0}
-              onClick={() => copy(uuids.join('\n'), 'uuid-all')}
-              className="btn-secondary"
-            >
-              <CopyIcon size={15} />
-              {copiedKey === 'uuid-all' ? 'Copied all' : 'Copy all'}
-            </button>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <button type="button" onClick={() => void generateUuids()} className="btn-primary w-full sm:w-auto">
+                Generate UUIDs
+              </button>
+              <button
+                type="button"
+                disabled={uuids.length === 0}
+                onClick={() => copy(uuids.join('\n'), 'uuid-all')}
+                className="btn-secondary w-full sm:w-auto"
+              >
+                <CopyIcon size={15} />
+                {copiedKey === 'uuid-all' ? 'Copied all' : 'Copy all'}
+              </button>
+            </div>
           </div>
 
           {uuidError && (
@@ -401,7 +403,7 @@ export default function HashPasswordTool() {
 
       {tab === 'password' && (
         <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-start">
-          <div className="workbench-panel space-y-4 p-5 sm:p-6">
+          <div className="workbench-panel min-w-0 space-y-4 p-4 sm:p-6">
             <div>
               <label htmlFor="pw-length" className="field-label">
                 Length ({pwLength} characters)
@@ -482,7 +484,7 @@ export default function HashPasswordTool() {
             </button>
           </div>
 
-          <div className="workbench-panel space-y-4 p-5 sm:p-6">
+          <div className="workbench-panel min-w-0 space-y-4 p-4 sm:p-6">
             <h2 className="text-base font-bold" style={{ color: 'var(--text-primary)' }}>
               Generated password
             </h2>
@@ -518,7 +520,7 @@ export default function HashPasswordTool() {
                   <button
                     type="button"
                     onClick={() => copy(pwResult.password, 'pw')}
-                    className="btn-primary"
+                    className="btn-primary w-full sm:w-auto"
                   >
                     <CopyIcon size={15} />
                     {copiedKey === 'pw' ? 'Copied password' : 'Copy password'}

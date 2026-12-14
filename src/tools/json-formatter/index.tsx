@@ -126,7 +126,7 @@ export default function JsonFormatterTool() {
       </div>
 
       {mode === 'format' && (
-        <div className="workbench-panel flex flex-wrap items-center gap-4 px-5 py-3">
+        <div className="workbench-panel flex flex-wrap items-center gap-3 px-4 py-3 sm:gap-4 sm:px-5">
           <div className="flex items-center gap-2">
             <label htmlFor="json-indent" className="text-sm font-medium">
               Indentation
@@ -153,7 +153,7 @@ export default function JsonFormatterTool() {
             <span>Minify output (single line)</span>
           </label>
           {outcome.meta && (
-            <span className="ml-auto font-mono text-xs" style={{ color: 'var(--success)' }}>
+            <span className="font-mono text-xs sm:ml-auto" style={{ color: 'var(--success)' }}>
               Valid {outcome.meta.type} · {outcome.meta.keysOrItems} entries · {outcome.meta.bytes}{' '}
               bytes
             </span>
@@ -162,13 +162,13 @@ export default function JsonFormatterTool() {
       )}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="workbench-panel flex flex-col p-5">
+        <div className="workbench-panel flex min-w-0 flex-col p-4 sm:p-5">
           <label htmlFor="json-raw-input" className="field-label">
             {mode === 'csv-to-json' ? 'CSV input' : 'JSON input'}
           </label>
           <textarea
             id="json-raw-input"
-            rows={14}
+            rows={12}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={
@@ -176,11 +176,11 @@ export default function JsonFormatterTool() {
                 ? 'Paste CSV rows with a header line...'
                 : 'Paste raw JSON here or click Load sample...'
             }
-            className="field-input min-h-[280px] flex-1 font-mono text-sm"
+            className="field-input min-h-[220px] flex-1 font-mono text-sm sm:min-h-[280px]"
           />
         </div>
 
-        <div className="workbench-panel flex flex-col p-5">
+        <div className="workbench-panel flex min-w-0 flex-col p-4 sm:p-5">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
               {mode === 'json-to-csv' ? 'CSV output' : 'Formatted JSON output'}
@@ -224,14 +224,14 @@ export default function JsonFormatterTool() {
             </div>
           ) : !outcome.output ? (
             <div
-              className="glass-inset-box flex min-h-[280px] flex-1 items-center justify-center p-6 text-center text-sm"
+              className="glass-inset-box flex min-h-[220px] flex-1 items-center justify-center p-6 text-center text-sm sm:min-h-[280px]"
               style={{ color: 'var(--text-secondary)' }}
             >
               Paste input on the left or click Load sample to inspect formatted output.
             </div>
           ) : (
             <pre
-              className="glass-inset-box min-h-[280px] max-h-[420px] flex-1 overflow-auto p-4 font-mono text-xs leading-relaxed"
+              className="glass-inset-box min-h-[220px] max-h-[420px] flex-1 overflow-auto p-4 font-mono text-xs leading-relaxed sm:min-h-[280px]"
               style={{ color: 'var(--text-primary)' }}
             >
               {outcome.output}

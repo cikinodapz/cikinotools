@@ -171,8 +171,8 @@ export default function ImageOptimizerTool() {
         </p>
       </div>
 
-      <div className="workbench-panel grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
+      <div className="workbench-panel grid gap-4 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-4">
+        <div className="min-w-0">
           <label htmlFor="img-format" className="field-label">
             Target format
           </label>
@@ -253,7 +253,7 @@ export default function ImageOptimizerTool() {
           setDragActive(false);
           addFiles(e.dataTransfer.files);
         }}
-        className="workbench-panel flex flex-col items-center justify-center gap-3 border-dashed p-8 text-center"
+        className="workbench-panel flex flex-col items-center justify-center gap-3 border-dashed p-5 text-center sm:p-8"
         style={{
           borderWidth: '2px',
           borderColor: dragActive ? 'var(--accent)' : 'var(--border-control)',
@@ -297,16 +297,16 @@ export default function ImageOptimizerTool() {
             <p className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
               {items.length} {items.length === 1 ? 'image' : 'images'} in queue
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex w-full flex-wrap gap-2 sm:w-auto">
               <button
                 type="button"
                 disabled={isProcessingAny}
                 onClick={processAll}
-                className="btn-primary"
+                className="btn-primary flex-1 sm:flex-initial"
               >
                 {isProcessingAny ? 'Processing in worker...' : 'Convert all'}
               </button>
-              <button type="button" onClick={clearAll} className="btn-secondary">
+              <button type="button" onClick={clearAll} className="btn-secondary flex-1 sm:flex-initial">
                 Clear queue
               </button>
             </div>
