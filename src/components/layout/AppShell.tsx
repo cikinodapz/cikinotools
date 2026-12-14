@@ -8,7 +8,6 @@ import {
   HomeGridIcon,
   MenuIcon,
   MoonIcon,
-  PinIcon,
   SearchIcon,
   SunIcon,
   ToolIcon,
@@ -18,10 +17,8 @@ export type LandingSection = 'top' | 'tools-directory' | 'architecture';
 
 interface AppShellProps {
   activeToolId: string | null;
-  favorites: string[];
   theme: ThemeMode;
   onSelectTool: (toolId: string | null, scrollTo?: LandingSection) => void;
-  onToggleFavorite: (toolId: string) => void;
   onToggleTheme: () => void;
   onOpenPalette: () => void;
   children: ReactNode;
@@ -29,10 +26,8 @@ interface AppShellProps {
 
 export function AppShell({
   activeToolId,
-  favorites,
   theme,
   onSelectTool,
-  onToggleFavorite,
   onToggleTheme,
   onOpenPalette,
   children,
@@ -347,48 +342,6 @@ export function AppShell({
               <GitHubIcon size={16} />
               <span>View on GitHub</span>
             </a>
-          </div>
-        </div>
-      )}
-
-      {activeToolId !== null && (
-        <div className="mx-auto mt-4 w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div
-            className="workbench-panel flex flex-wrap items-center justify-between gap-2 px-3 py-2"
-            role="navigation"
-            aria-label="Tool workspace switcher"
-          >
-            <div className="flex flex-wrap items-center gap-1.5">
-              {TOOLS.map((tool) => {
-                const active = activeToolId === tool.id;
-                return (
-                  <button
-                    key={tool.id}
-                    type="button"
-                    onClick={() => onSelectTool(tool.id)}
-                    aria-current={active ? 'page' : undefined}
-                    className="inline-flex min-h-[40px] items-center gap-2 rounded-full px-3.5 text-sm font-medium nav-item-transition"
-                    style={{
-                      backgroundColor: active ? 'var(--cta-solid-bg)' : 'transparent',
-                      color: active ? 'var(--cta-solid-fg)' : 'var(--text-primary)',
-                    }}
-                  >
-                    <ToolIcon name={tool.iconName} size={15} />
-                    <span>{tool.shortName}</span>
-                  </button>
-                );
-              })}
-            </div>
-            <button
-              type="button"
-              onClick={() => onToggleFavorite(activeToolId)}
-              aria-pressed={favorites.includes(activeToolId)}
-              className="btn-secondary text-xs"
-              style={{ minHeight: '40px', padding: '0 0.9rem' }}
-            >
-              <PinIcon size={14} filled={favorites.includes(activeToolId)} />
-              <span>{favorites.includes(activeToolId) ? 'Pinned' : 'Pin tool'}</span>
-            </button>
           </div>
         </div>
       )}

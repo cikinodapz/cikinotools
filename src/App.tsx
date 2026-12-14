@@ -82,10 +82,8 @@ export function App() {
     <>
       <AppShell
         activeToolId={activeToolId}
-        favorites={favorites}
         theme={theme}
         onSelectTool={selectTool}
-        onToggleFavorite={toggleFavorite}
         onToggleTheme={toggleTheme}
         onOpenPalette={() => setPaletteOpen(true)}
       >
