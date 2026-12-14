@@ -97,12 +97,7 @@ export default function JsonFormatterTool() {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setMode(item.id)}
-                className="min-h-[44px] rounded-full border px-4 text-sm font-medium nav-item-transition"
-                style={{
-                  backgroundColor: selected ? 'var(--cta-solid-bg)' : 'var(--glass-pill)',
-                  color: selected ? 'var(--cta-solid-fg)' : 'var(--text-primary)',
-                  borderColor: selected ? 'var(--cta-solid-bg)' : 'var(--glass-border)',
-                }}
+                className="tab-pill nav-item-transition"
               >
                 {item.label}
               </button>

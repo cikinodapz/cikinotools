@@ -244,11 +244,8 @@ export function AppShell({
                 <button
                   type="button"
                   onClick={() => navigateLanding('top')}
-                  className="flex min-h-[44px] w-full items-center gap-3 rounded-full px-4 text-left text-sm font-medium"
-                  style={{
-                    backgroundColor: activeToolId === null ? 'var(--cta-solid-bg)' : 'var(--glass-pill)',
-                    color: activeToolId === null ? 'var(--cta-solid-fg)' : 'var(--text-primary)',
-                  }}
+                  aria-current={activeToolId === null ? 'page' : undefined}
+                  className="tab-pill w-full justify-start gap-3 px-4 text-left nav-item-transition"
                 >
                   <HomeGridIcon size={16} />
                   <span>Landing & Workbench</span>
@@ -256,11 +253,7 @@ export function AppShell({
                 <button
                   type="button"
                   onClick={() => navigateLanding('architecture')}
-                  className="flex min-h-[44px] w-full items-center gap-3 rounded-full px-4 text-left text-sm font-medium"
-                  style={{
-                    backgroundColor: 'var(--glass-pill)',
-                    color: 'var(--text-primary)',
-                  }}
+                  className="tab-pill w-full justify-start gap-3 px-4 text-left nav-item-transition"
                 >
                   <span>Architecture & Self-Host</span>
                 </button>
@@ -279,11 +272,7 @@ export function AppShell({
                           type="button"
                           onClick={() => navigateTool(tool.id)}
                           aria-current={active ? 'page' : undefined}
-                          className="flex min-h-[44px] w-full items-center justify-between gap-3 rounded-full px-4 text-left text-sm font-medium"
-                          style={{
-                            backgroundColor: active ? 'var(--cta-solid-bg)' : 'var(--glass-pill)',
-                            color: active ? 'var(--cta-solid-fg)' : 'var(--text-primary)',
-                          }}
+                          className="tab-pill w-full justify-between gap-3 px-4 text-left nav-item-transition"
                         >
                           <span className="flex items-center gap-2.5 truncate">
                             <ToolIcon name={tool.iconName} size={16} />

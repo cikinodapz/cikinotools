@@ -4,12 +4,12 @@
 [data-theme="dark"] {
   --bg-canvas: #0B0E11;
   --bg-canvas-glow: radial-gradient(ellipse 85% 55% at 50% -8%, rgba(44, 56, 70, 0.55) 0%, rgba(242, 184, 102, 0.06) 45%, transparent 78%);
-  --bg-surface: #161B22;
-  --glass-bg: rgba(22, 27, 34, 0.68);
+  --bg-surface: #12171E;
+  --glass-bg: rgba(18, 23, 30, 0.52);
   --nav-glass-bg: rgba(11, 14, 17, 0.28);
-  --glass-pill: rgba(255, 255, 255, 0.06);
-  --glass-pill-hover: rgba(255, 255, 255, 0.12);
-  --glass-inset: rgba(9, 12, 16, 0.62);
+  --glass-pill: rgba(255, 255, 255, 0.05);
+  --glass-pill-hover: rgba(255, 255, 255, 0.11);
+  --glass-inset: rgba(9, 12, 16, 0.56);
   --glass-border: rgba(255, 255, 255, 0.14);
   --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.09);
   --text-primary: #F3F4F6;
@@ -19,10 +19,12 @@
   --accent: #F2B866;
   --accent-hover: #F6C884;
   --accent-fg: #0B0E11;
-  --accent-tint: rgba(242, 184, 102, 0.14);
-  --cta-solid-bg: #F3F4F6;
-  --cta-solid-fg: #0B0E11;
-  --cta-solid-hover: #FFFFFF;
+  --accent-tint: rgba(242, 184, 102, 0.16);
+  --accent-border: rgba(242, 184, 102, 0.45);
+  --cta-solid-bg: rgba(242, 184, 102, 0.18);
+  --cta-solid-fg: #F6C884;
+  --cta-solid-border: rgba(242, 184, 102, 0.52);
+  --cta-solid-hover: rgba(242, 184, 102, 0.28);
   --danger: #FCA5A5;
   --danger-bg: rgba(127, 29, 29, 0.35);
   --success: #86EFAC;
@@ -35,14 +37,14 @@
 [data-theme="light"] {
   --bg-canvas: #F4F3EF;
   --bg-canvas-glow: radial-gradient(ellipse 85% 55% at 50% -8%, rgba(154, 77, 0, 0.08) 0%, rgba(17, 20, 24, 0.04) 55%, transparent 80%);
-  --bg-surface: #FFFFFF;
-  --glass-bg: rgba(255, 255, 255, 0.78);
+  --bg-surface: #F4F3EF;
+  --glass-bg: rgba(255, 255, 255, 0.36);
   --nav-glass-bg: rgba(255, 255, 255, 0.22);
   --glass-pill: rgba(17, 20, 24, 0.05);
   --glass-pill-hover: rgba(17, 20, 24, 0.1);
-  --glass-inset: rgba(244, 243, 239, 0.85);
+  --glass-inset: rgba(244, 243, 239, 0.68);
   --glass-border: rgba(17, 20, 24, 0.13);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.65);
   --text-primary: #111418;
   --text-secondary: #4E555F;
   --border-subtle: rgba(17, 20, 24, 0.11);
@@ -50,10 +52,12 @@
   --accent: #9A4D00;
   --accent-hover: #7D3E00;
   --accent-fg: #FFFFFF;
-  --accent-tint: rgba(154, 77, 0, 0.1);
-  --cta-solid-bg: #111418;
-  --cta-solid-fg: #FFFFFF;
-  --cta-solid-hover: #242A32;
+  --accent-tint: rgba(154, 77, 0, 0.12);
+  --accent-border: rgba(154, 77, 0, 0.38);
+  --cta-solid-bg: rgba(154, 77, 0, 0.14);
+  --cta-solid-fg: #7D3E00;
+  --cta-solid-border: rgba(154, 77, 0, 0.42);
+  --cta-solid-hover: rgba(154, 77, 0, 0.22);
   --danger: #B91C1C;
   --danger-bg: #FEF2F2;
   --success: #15803D;
@@ -150,7 +154,7 @@
     top: 1rem;
   }
 
-  /* Primary solid pill CTA matching the reference hero & active pill treatment. */
+  /* Primary translucent accent glass CTA matching the overall theme. */
   .btn-primary {
     display: inline-flex;
     align-items: center;
@@ -159,8 +163,11 @@
     min-height: 44px;
     padding: 0.55rem 1.35rem;
     border-radius: 9999px;
-    border: 1px solid var(--cta-solid-bg);
+    border: 1px solid var(--cta-solid-border);
     background-color: var(--cta-solid-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--glass-highlight);
     color: var(--cta-solid-fg);
     font-size: 0.9375rem;
     font-weight: 600;
@@ -173,6 +180,38 @@
 
   .btn-primary:active:not(:disabled) {
     transform: translateY(1px);
+  }
+
+  .tab-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    border-radius: 9999px;
+    border: 1px solid var(--glass-border);
+    background-color: var(--glass-pill);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .tab-pill:hover:not(:disabled) {
+    background-color: var(--glass-pill-hover);
+  }
+
+  .tab-pill[aria-selected="true"],
+  .tab-pill[aria-pressed="true"],
+  .tab-pill[aria-current="page"],
+  .tab-pill-active {
+    border-color: var(--accent-border);
+    background-color: var(--accent-tint);
+    box-shadow: var(--glass-highlight);
+    color: var(--cta-solid-fg);
+    font-weight: 600;
   }
 
   /* Frosted glass pill secondary control. */

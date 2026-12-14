@@ -55,7 +55,7 @@ export function WorkbenchHome({
     loadWasm()
       .then((wasm) => {
         if (cancelled) return;
-        setSpecimenQrSvg(wasm.generate_qr_svg(text, 'M', '#111418', '#FFFFFF', true, 220));
+        setSpecimenQrSvg(wasm.generate_qr_svg(text, 'M', '#111418', '#F4F3EF', true, 220));
       })
       .catch(() => {
         if (!cancelled) setSpecimenQrSvg('');
@@ -183,13 +183,7 @@ export function WorkbenchHome({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFeaturedId(tool.id)}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 text-sm font-medium nav-item-transition"
-                  style={{
-                    backgroundColor: active ? 'var(--cta-solid-bg)' : 'var(--glass-pill)',
-                    color: active ? 'var(--cta-solid-fg)' : 'var(--text-primary)',
-                    borderColor: active ? 'var(--cta-solid-bg)' : 'var(--glass-border)',
-                    backdropFilter: active ? undefined : 'blur(12px)',
-                  }}
+                  className="tab-pill nav-item-transition"
                 >
                   <span
                     aria-hidden="true"
@@ -392,7 +386,7 @@ export function WorkbenchHome({
                       className="w-40 overflow-hidden rounded-xl border p-2 sm:w-44 [&_svg]:block [&_svg]:h-auto [&_svg]:w-full"
                       style={{
                         borderColor: 'var(--glass-border)',
-                        backgroundColor: '#FFFFFF',
+                        backgroundColor: '#F4F3EF',
                       }}
                       dangerouslySetInnerHTML={{ __html: specimenQrSvg }}
                     />
@@ -537,12 +531,7 @@ network: "0 bytes uploaded"`}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
                 aria-pressed={active}
-                className="min-h-[44px] rounded-full border px-4 text-sm font-medium nav-item-transition"
-                style={{
-                  backgroundColor: active ? 'var(--cta-solid-bg)' : 'var(--glass-pill)',
-                  color: active ? 'var(--cta-solid-fg)' : 'var(--text-primary)',
-                  borderColor: active ? 'var(--cta-solid-bg)' : 'var(--glass-border)',
-                }}
+                className="tab-pill nav-item-transition"
               >
                 {cat}
               </button>
