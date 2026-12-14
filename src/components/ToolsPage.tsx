@@ -293,7 +293,7 @@ export function ToolsPage({
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Clear search query"
-                className="absolute right-1 inline-flex h-10 w-10 items-center justify-center rounded-lg nav-item-transition"
+                className="absolute right-0.5 inline-flex h-11 w-11 items-center justify-center rounded-lg nav-item-transition"
                 style={{ color: 'var(--text-secondary)' }}
               >
                 <CloseIcon size={15} />
