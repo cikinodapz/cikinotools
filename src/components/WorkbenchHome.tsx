@@ -5,7 +5,7 @@ import { useClipboard } from '@/hooks/useClipboard';
 import { parseAndFormatJson } from '@/tools/json-formatter/logic';
 import { buildWhatsAppLink } from '@/tools/link-utm-builder/logic';
 import { loadWasm, type HashDigestResult } from '@/wasm/loader';
-import { CopyIcon, ToolIcon } from './ui/Icons';
+import { CheckIcon, CopyIcon, DownloadIcon, ToolIcon } from './ui/Icons';
 
 interface WorkbenchHomeProps {
   recent: string[];
@@ -51,7 +51,7 @@ export function WorkbenchHome({
     loadWasm()
       .then((wasm) => {
         if (cancelled) return;
-        setSpecimenQrSvg(wasm.generate_qr_svg(text, 'M', '#111418', '#F4F3EF', true, 220));
+        setSpecimenQrSvg(wasm.generate_qr_svg(text, 'M', '#111418', '#F8FAFC', true, 220));
       })
       .catch(() => {
         if (!cancelled) setSpecimenQrSvg('');
@@ -95,9 +95,20 @@ export function WorkbenchHome({
     [recent],
   );
 
+  const downloadSpecimenQrSvg = () => {
+    if (!specimenQrSvg) return;
+    const blob = new Blob([specimenQrSvg], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'cikinotools-qr-preview.svg';
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
-    <div className="space-y-12 pb-8 sm:space-y-16 lg:space-y-20">
-      <section className="mx-auto max-w-4xl pt-2 text-center sm:pt-6 lg:pt-8">
+    <div className="space-y-10 pb-8 sm:space-y-12 lg:space-y-14">
+      <section className="mx-auto max-w-4xl pt-1 text-center sm:pt-3">
         <h1 className="hero-display font-bold" style={{ color: 'var(--text-primary)' }}>
           Everyday utilities with{' '}
           <em className="font-serif-accent" style={{ color: 'var(--accent)' }}>
@@ -106,14 +117,14 @@ export function WorkbenchHome({
         </h1>
 
         <p
-          className="mx-auto mt-5 max-w-2xl text-base leading-relaxed sm:text-lg"
+          className="mx-auto mt-4 max-w-2xl text-base leading-relaxed sm:text-lg"
           style={{ color: 'var(--text-secondary)' }}
         >
           Generate QR codes, compress images, clean links, format JSON/CSV, and verify checksums
           directly in your browser with zero uploads and zero login.
         </p>
 
-        <div className="mt-7 flex flex-col items-stretch justify-center gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+        <div className="mt-6 flex flex-col items-stretch justify-center gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <button
             type="button"
             onClick={() => onSelectTool('qr-studio')}
@@ -130,7 +141,7 @@ export function WorkbenchHome({
           </button>
         </div>
 
-        <div className="mt-10 space-y-3">
+        <div className="mt-7 space-y-2.5">
           <p
             className="font-mono text-xs tracking-wider uppercase"
             style={{ color: 'var(--text-secondary)' }}
@@ -350,14 +361,36 @@ export function WorkbenchHome({
               {featuredId === 'qr-studio' && (
                 <div className="flex flex-1 flex-col items-center justify-center gap-3 py-2">
                   {specimenQrSvg ? (
-                    <div
-                      className="w-40 overflow-hidden rounded-xl border p-2 sm:w-44 [&_svg]:block [&_svg]:h-auto [&_svg]:w-full"
-                      style={{
-                        borderColor: 'var(--glass-border)',
-                        backgroundColor: '#F4F3EF',
-                      }}
-                      dangerouslySetInnerHTML={{ __html: specimenQrSvg }}
-                    />
+                    <>
+                      <div
+                        className="w-36 overflow-hidden rounded-xl border p-2 sm:w-40 [&_svg]:block [&_svg]:h-auto [&_svg]:w-full"
+                        style={{
+                          borderColor: 'var(--glass-border)',
+                          backgroundColor: '#F8FAFC',
+                        }}
+                        dangerouslySetInnerHTML={{ __html: specimenQrSvg }}
+                      />
+                      <div className="flex flex-wrap items-center justify-center gap-2">
+                        <button
+                          type="button"
+                          onClick={downloadSpecimenQrSvg}
+                          className="btn-secondary text-xs"
+                          style={{ minHeight: '44px', padding: '0 0.85rem' }}
+                        >
+                          <DownloadIcon size={14} />
+                          <span>Download SVG</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => copy(specimenQrSvg, 'spec-qr-svg')}
+                          className="btn-secondary text-xs"
+                          style={{ minHeight: '44px', padding: '0 0.85rem' }}
+                        >
+                          {copiedKey === 'spec-qr-svg' ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
+                          <span>{copiedKey === 'spec-qr-svg' ? 'Copied SVG' : 'Copy SVG'}</span>
+                        </button>
+                      </div>
+                    </>
                   ) : (
                     <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                       Type text on the left to render a live QR code.
@@ -377,7 +410,7 @@ export function WorkbenchHome({
                       onClick={() => copy(specimenWaUrl, 'spec-wa')}
                       className="btn-secondary self-start text-xs"
                     >
-                      <CopyIcon size={14} />
+                      {copiedKey === 'spec-wa' ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
                       <span>{copiedKey === 'spec-wa' ? 'Copied' : 'Copy link'}</span>
                     </button>
                   )}

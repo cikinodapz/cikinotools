@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { CopyIcon, DownloadIcon } from '@/components/ui/Icons';
+import { CheckIcon, CopyIcon, DownloadIcon } from '@/components/ui/Icons';
 import type { ToolComponentProps } from '@/core/types';
 import { useClipboard } from '@/hooks/useClipboard';
 import { buildWhatsAppLink } from '@/tools/link-utm-builder/logic';
@@ -672,7 +672,7 @@ export default function QrStudioTool({
               onClick={() => copy(effectivePayload, 'qr-payload')}
               className="btn-secondary w-full sm:w-auto"
             >
-              <CopyIcon size={16} />
+              {copiedKey === 'qr-payload' ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
               {copiedKey === 'qr-payload' ? 'Copied payload' : 'Copy payload'}
             </button>
           </div>

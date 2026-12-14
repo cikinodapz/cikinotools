@@ -18,6 +18,14 @@ const TOOL_HIGHLIGHTS: Record<string, string[]> = {
   'hash-password': ['SHA-256, SHA-512, BLAKE3', 'UUID v4 & v7 generator', 'CSPRNG + entropy bits'],
 };
 
+const TOOL_ICON_TINTS: Record<string, { bg: string; border: string }> = {
+  'qr-studio': { bg: 'rgba(242, 184, 102, 0.14)', border: 'rgba(242, 184, 102, 0.36)' },
+  'image-optimizer': { bg: 'rgba(56, 189, 248, 0.14)', border: 'rgba(56, 189, 248, 0.36)' },
+  'link-utm-builder': { bg: 'rgba(52, 211, 153, 0.14)', border: 'rgba(52, 211, 153, 0.36)' },
+  'json-formatter': { bg: 'rgba(244, 114, 182, 0.14)', border: 'rgba(244, 114, 182, 0.36)' },
+  'hash-password': { bg: 'rgba(167, 139, 250, 0.14)', border: 'rgba(167, 139, 250, 0.36)' },
+};
+
 export function ToolsPage({
   favorites,
   recent,
@@ -261,17 +269,18 @@ export function ToolsPage({
           {flagshipTool && (() => {
             const pinned = favorites.includes(flagshipTool.id);
             const highlights = TOOL_HIGHLIGHTS[flagshipTool.id] ?? [];
+            const iconTint = TOOL_ICON_TINTS[flagshipTool.id];
             return (
-              <article className="workbench-panel grid gap-6 p-5 sm:p-6 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
+              <article className="workbench-panel tool-card-interactive grid gap-6 p-5 sm:p-6 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
                 <div className="min-w-0 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-3">
                       <span
                         className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border"
                         style={{
-                          borderColor: 'var(--accent-border)',
-                          backgroundColor: 'var(--accent-tint)',
-                          color: 'var(--cta-solid-fg)',
+                          borderColor: iconTint?.border ?? 'var(--accent-border)',
+                          backgroundColor: iconTint?.bg ?? 'var(--accent-tint)',
+                          color: 'var(--text-primary)',
                         }}
                       >
                         <ToolIcon name={flagshipTool.iconName} size={20} />
@@ -345,10 +354,11 @@ export function ToolsPage({
               {supportingTools.map((tool) => {
                 const pinned = favorites.includes(tool.id);
                 const highlights = TOOL_HIGHLIGHTS[tool.id] ?? [];
+                const iconTint = TOOL_ICON_TINTS[tool.id];
                 return (
                   <article
                     key={tool.id}
-                    className="workbench-panel flex min-w-0 flex-col justify-between gap-5 p-5 sm:p-6"
+                    className="workbench-panel tool-card-interactive flex min-w-0 flex-col justify-between gap-5 p-5 sm:p-6"
                   >
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -356,8 +366,8 @@ export function ToolsPage({
                           <span
                             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border"
                             style={{
-                              borderColor: 'var(--glass-border)',
-                              backgroundColor: 'var(--glass-pill)',
+                              borderColor: iconTint?.border ?? 'var(--glass-border)',
+                              backgroundColor: iconTint?.bg ?? 'var(--glass-pill)',
                               color: 'var(--text-primary)',
                             }}
                           >

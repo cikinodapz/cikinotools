@@ -142,6 +142,14 @@ export function CopyIcon(props: IconProps) {
   );
 }
 
+export function CheckIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M5 13l4 4L19 7" />
+    </BaseIcon>
+  );
+}
+
 export function DownloadIcon(props: IconProps) {
   return (
     <BaseIcon {...props}>

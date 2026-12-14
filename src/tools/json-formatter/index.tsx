@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CopyIcon, DownloadIcon } from '@/components/ui/Icons';
+import { CheckIcon, CopyIcon, DownloadIcon } from '@/components/ui/Icons';
 import { useClipboard } from '@/hooks/useClipboard';
 import { csvToJsonArray, jsonArrayToCsv, parseAndFormatJson } from './logic';
 
@@ -188,7 +188,7 @@ export default function JsonFormatterTool() {
                 className="btn-secondary text-sm"
                 style={{ minHeight: '44px', padding: '0 0.75rem' }}
               >
-                <CopyIcon size={15} />
+                {copiedKey === 'json-out' ? <CheckIcon size={15} /> : <CopyIcon size={15} />}
                 {copiedKey === 'json-out' ? 'Copied' : 'Copy'}
               </button>
               <button

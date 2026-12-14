@@ -174,6 +174,33 @@ export function App() {
           />
         ) : ActiveComponent && activeTool ? (
           <ToolErrorBoundary resetKey={activeTool.id} onBackToTools={openToolsPage}>
+            <nav
+              aria-label="Breadcrumb"
+              className="mb-4 flex flex-wrap items-center gap-1.5 font-mono text-xs"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              <button
+                type="button"
+                onClick={() => selectTool(null)}
+                className="min-h-[44px] px-1 underline-offset-4 hover:underline"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                Home
+              </button>
+              <span aria-hidden="true">/</span>
+              <button
+                type="button"
+                onClick={openToolsPage}
+                className="min-h-[44px] px-1 underline-offset-4 hover:underline"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                Tools
+              </button>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page" style={{ color: 'var(--text-primary)' }}>
+                {activeTool.shortName}
+              </span>
+            </nav>
             <Suspense
               fallback={
                 <div

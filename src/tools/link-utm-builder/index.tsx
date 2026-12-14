@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CopyIcon, QrIcon } from '@/components/ui/Icons';
+import { CheckIcon, CopyIcon, QrIcon } from '@/components/ui/Icons';
 import type { ToolComponentProps } from '@/core/types';
 import { useClipboard } from '@/hooks/useClipboard';
 import { buildUtmUrl, buildWhatsAppLink, cleanTrackingUrl } from './logic';
@@ -274,7 +274,7 @@ export default function LinkUtmBuilderTool({ onSendToTool }: ToolComponentProps)
               onClick={() => copy(activeOutput, 'link-output')}
               className="btn-primary w-full sm:flex-1"
             >
-              <CopyIcon size={16} />
+              {copiedKey === 'link-output' ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
               {copiedKey === 'link-output' ? 'Copied link' : 'Copy link'}
             </button>
             <button

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CopyIcon } from '@/components/ui/Icons';
+import { CheckIcon, CopyIcon } from '@/components/ui/Icons';
 import { useClipboard } from '@/hooks/useClipboard';
 import {
   loadWasm,
@@ -301,7 +301,7 @@ export default function HashPasswordTool() {
                         className="btn-secondary text-xs"
                         style={{ minHeight: '44px', padding: '0 0.75rem' }}
                       >
-                        <CopyIcon size={14} />
+                        {copiedKey === label ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
                         {copiedKey === label ? 'Copied' : 'Copy'}
                       </button>
                     </div>
@@ -359,7 +359,7 @@ export default function HashPasswordTool() {
                 onClick={() => copy(uuids.join('\n'), 'uuid-all')}
                 className="btn-secondary w-full sm:w-auto"
               >
-                <CopyIcon size={15} />
+                {copiedKey === 'uuid-all' ? <CheckIcon size={15} /> : <CopyIcon size={15} />}
                 {copiedKey === 'uuid-all' ? 'Copied all' : 'Copy all'}
               </button>
             </div>
@@ -386,7 +386,7 @@ export default function HashPasswordTool() {
                     className="btn-secondary text-xs"
                     style={{ minHeight: '44px', padding: '0 0.75rem' }}
                   >
-                    <CopyIcon size={14} />
+                    {copiedKey === id ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
                     {copiedKey === id ? 'Copied' : 'Copy'}
                   </button>
                 </li>
@@ -517,7 +517,7 @@ export default function HashPasswordTool() {
                     onClick={() => copy(pwResult.password, 'pw')}
                     className="btn-primary w-full sm:w-auto"
                   >
-                    <CopyIcon size={15} />
+                    {copiedKey === 'pw' ? <CheckIcon size={15} /> : <CopyIcon size={15} />}
                     {copiedKey === 'pw' ? 'Copied password' : 'Copy password'}
                   </button>
                 </div>
